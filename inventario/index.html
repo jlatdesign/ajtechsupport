@@ -76,6 +76,8 @@ header{
 .brand h1{font-size:18px;margin:0;line-height:1.1}
 .brand small{display:block;color:var(--muted);font:500 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools{position:relative;display:inline-flex}.tools-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--card-solid);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.tools-pop.hidden{display:none}.tools-pop button{justify-content:flex-start;text-align:left;border:0;background:transparent;width:100%}.tools-pop button:hover{background:var(--row-hover)}
+.pw-cli{display:flex;flex-direction:column;gap:4px;max-height:55vh;overflow:auto;margin-top:10px}.pw-cli button{justify-content:flex-start;text-align:left;width:100%}
 .user-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 
@@ -1201,7 +1203,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.13.0</p>
+    <p class="sub">Network Asset Manager · v9.14.0</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1217,7 +1219,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.13.0</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.14.0</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -1229,7 +1231,11 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <button class="icon-btn" onclick="window.print()" data-i18n-title="t_print">⎙</button>
     <button class="icon-btn" onclick="toggleTheme()" data-i18n-title="t_theme">🌓</button>
     <button class="solo-roles" onclick="abrirUsuarios()" data-i18n-title="t_users">👥 <span data-i18n="users">Users</span><span id="onlineN" class="hidden" title=""></span></button>
-    <button class="solo-staff" onclick="abrirPresupuestos()">💰 <span data-i18n="pr_btn">Quotes</span></button>
+    <span class="tools" id="toolsWrap"><button onclick="toolsMenu(event)" aria-haspopup="true" aria-expanded="false" id="toolsBtn">🧰 <span data-i18n="tl_btn">Tools</span> ▾</button>
+      <div class="tools-pop hidden" id="toolsPop" role="menu">
+        <button role="menuitem" class="solo-staff" onclick="toolsCerrar();abrirPresupuestos()">💰 <span data-i18n="pr_btn">Quotes</span></button>
+        <button role="menuitem" onclick="toolsCerrar();toolsClaves()">🔑 <span data-i18n="pw_menu">Users and passwords</span></button>
+      </div></span>
     <button class="solo-staff" onclick="abrirStock()">📦 <span data-i18n="stk_btn">Stock</span> <span class="stk-badge hidden" id="stkBadge"></span></button>
     <button class="solo-staff" onclick="abrirTrabajos()">🛠 <span data-i18n="trb_btn">Jobs</span> <span class="stk-badge hidden" id="trbBadge"></span></button>
     <button onclick="abrirActividad()" data-i18n-title="t_activity">📜 <span data-i18n="activity">Activity</span></button>
@@ -2531,7 +2537,7 @@ Object.assign(I18N.en, {
   'cl_lc.cambio':'Change', 'cl_lc.mantenimiento':'Maintenance', 'cl_lc.incidente':'Incident', 'cl_lc.backup':'Backup', 'cl_lc.actualizacion':'Update', 'cl_lc.llamada':'Provider call', 'cl_lc.nota':'Note',
   cl_al_nobk:'no backup', cl_al_bkprueba:'restore not tested in 90+ days', cl_al_ssl:'SSL expires', cl_al_renueva:'renewal',
   cl_claves_nop:'You do not have permission to see passwords.', cl_claves_none:'No users saved.', cl_clave_add:'Add user', cl_clave_nota:'What for (admin, app, SQL…)',
-  pw_menu:'Users and passwords', pw_sub:'Logins for this client: email, websites, WiFi, devices, banks… Only users allowed to see passwords can see them, and every view or copy is logged.', pw_mas:'+{n} more', pw_nada:'Nothing matches the search.', pw_sql:'Run supabase-claves.sql in Supabase first to save users and passwords.',
+  tl_btn:'Tools', tl_elige:'Choose the client whose users and passwords you want to see.', pw_menu:'Users and passwords', pw_sub:'Logins for this client: email, websites, WiFi, devices, banks… Only users allowed to see passwords can see them, and every view or copy is logged.', pw_mas:'+{n} more', pw_nada:'Nothing matches the search.', pw_sql:'Run supabase-claves.sql in Supabase first to save users and passwords.',
   'cl_add.clave':'Add login', 'cl_empty.clave':'No users or passwords saved for this client yet.', 'cf.nombre.clave':'Account / what it is for', 'cf.tipo_acc':'Type', 'cf.sitio':'Website, IP or where it is used', 'cf_ph.sitio':'https://… or 192.168.1.1',
   'cl_tacc.correo':'Email', 'cl_tacc.web':'Website / portal', 'cl_tacc.wifi':'WiFi', 'cl_tacc.equipo':'Device', 'cl_tacc.servidor':'Server', 'cl_tacc.software':'Software', 'cl_tacc.banco':'Bank', 'cl_tacc.otro':'Other',
   'cl_claves_help.clave':'(you can save several for the same account)', 'cl_claves_help.server':'admin and service accounts (RDP users go in their tab)', 'cl_claves_help.software':'logins for this software',
@@ -2582,7 +2588,7 @@ Object.assign(I18N.es, {
   'cl_lc.cambio':'Cambio', 'cl_lc.mantenimiento':'Mantenimiento', 'cl_lc.incidente':'Incidente', 'cl_lc.backup':'Backup', 'cl_lc.actualizacion':'Actualización', 'cl_lc.llamada':'Llamada al proveedor', 'cl_lc.nota':'Nota',
   cl_al_nobk:'no tiene backup', cl_al_bkprueba:'el backup no se ha probado en más de 90 días', cl_al_ssl:'vence el SSL', cl_al_renueva:'renovación',
   cl_claves_nop:'No tienes permiso para ver contraseñas.', cl_claves_none:'No hay usuarios guardados.', cl_clave_add:'Agregar usuario', cl_clave_nota:'Para qué (admin, app, SQL…)',
-  pw_menu:'Usuarios y contraseñas', pw_sub:'Accesos de este cliente: correo, páginas web, WiFi, equipos, bancos… Solo los ve quien tiene permiso para ver contraseñas, y cada vez que alguien ve o copia una queda registrado.', pw_mas:'+{n} más', pw_nada:'Nada coincide con la búsqueda.', pw_sql:'Primero corre supabase-claves.sql en Supabase para guardar usuarios y contraseñas.',
+  tl_btn:'Tools', tl_elige:'Elige el cliente cuyos usuarios y contraseñas quieres ver.', pw_menu:'Usuarios y contraseñas', pw_sub:'Accesos de este cliente: correo, páginas web, WiFi, equipos, bancos… Solo los ve quien tiene permiso para ver contraseñas, y cada vez que alguien ve o copia una queda registrado.', pw_mas:'+{n} más', pw_nada:'Nada coincide con la búsqueda.', pw_sql:'Primero corre supabase-claves.sql en Supabase para guardar usuarios y contraseñas.',
   'cl_add.clave':'Agregar acceso', 'cl_empty.clave':'Todavía no hay usuarios ni contraseñas guardados para este cliente.', 'cf.nombre.clave':'Cuenta / para qué es', 'cf.tipo_acc':'Tipo', 'cf.sitio':'Página, IP o dónde se usa', 'cf_ph.sitio':'https://… o 192.168.1.1',
   'cl_tacc.correo':'Correo', 'cl_tacc.web':'Página web / portal', 'cl_tacc.wifi':'WiFi', 'cl_tacc.equipo':'Equipo', 'cl_tacc.servidor':'Servidor', 'cl_tacc.software':'Software', 'cl_tacc.banco':'Banco', 'cl_tacc.otro':'Otro',
   'cl_claves_help.clave':'(puedes guardar varios en la misma cuenta)', 'cl_claves_help.server':'admin y cuentas de servicio (los usuarios RDP van en su pestaña)', 'cl_claves_help.software':'accesos de este software',
@@ -6687,6 +6693,32 @@ async function trbElegirPresu(){
 }
 
 /* ---------- Vista de lista ---------- */
+/* ---------- 🧰 Tools: presupuestos y contraseñas ---------- */
+function toolsMenu(e){ e?.stopPropagation(); const p = $('toolsPop'), abre = p.classList.contains('hidden'); p.classList.toggle('hidden', !abre); $('toolsBtn').setAttribute('aria-expanded', abre); }
+function toolsCerrar(){ $('toolsPop')?.classList.add('hidden'); $('toolsBtn')?.setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => { if (!e.target.closest?.('#toolsWrap')) toolsCerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toolsCerrar(); });
+function toolsIrClaves(n){
+  if (n){ abrirCliente(n); }
+  PRES.open = false; ACT.open = false; STK.open = false; TRB.open = false; plCtx = null; enSedes = false; fSede = '';
+  irA('pw');
+}
+function toolsClaves(){
+  if (curCliente) return toolsIrClaves();
+  const cs = listaClientes();
+  if (cs.length === 1) return toolsIrClaves(cs[0].nombre);
+  $('modalTitle').textContent = '🔑 ' + t('pw_menu');
+  $('modal').querySelector('.modal-card').classList.remove('wide');
+  $('modalBody').innerHTML = `<div class="u-note" style="margin:0 0 10px">${t('tl_elige')}</div>
+    <div class="search"><input enterkeyhint="search" id="tlq" placeholder="${esc(t('cl_search'))}" oninput="toolsLista()"></div><div class="pw-cli" id="tlLista"></div>`;
+  toolsLista(); $('modal').classList.remove('hidden'); setTimeout(() => $('tlq')?.focus(), 50);
+}
+function toolsLista(){
+  const q = nrm($('tlq')?.value || ''), cs = listaClientes().filter(c => !q || nrm(c.nombre).includes(q));
+  $('tlLista').innerHTML = cs.length ? cs.map(c => { const n = cloud.filter(x => x.clase === 'clave' && mismoCliente(x.cliente, c.nombre)).length;
+    return `<button onclick="closeModal();toolsIrClaves('${jsq(c.nombre)}')">🏢 ${esc(c.nombre)}${n ? ` <span class="muted">· 🔑 ${n}</span>` : ''}</button>`; }).join('')
+    : `<div class="act-empty">${t('pw_nada')}</div>`;
+}
 function abrirPresupuestos(){
   if (!prVer()) return toast(t('no_perm'));
   PRES.open = true; PRES.edit = false; ACT.open = false; STK.open = false; TRB.open = false; plCtx = null; cerrarDetalle?.(); cerrarDrawer?.();

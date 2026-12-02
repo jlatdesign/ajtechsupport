@@ -850,6 +850,7 @@ body.p-noadm .p-solo-adm{display:none!important}
 .trm-tbl input[type=checkbox]{width:auto;margin:0}
 .trb-pl{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto}.trb-pq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 @media (hover:hover) and (pointer:fine){.trb-pq:hover{border-color:var(--c1)}}.trb-pq.ya{opacity:.6}.trb-pq b{min-width:120px}
+.trb-hechos{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.trb-hechos summary{cursor:pointer;font-weight:600;padding:4px 0 10px}.trb-hechos .trb-card{opacity:.85}
 .trb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .trb-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card-solid);cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
 @media (hover:hover) and (pointer:fine){.trb-card:hover{border-color:var(--c1)}}.trb-card.atr{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}.trb-c-h{display:flex;justify-content:space-between;align-items:center}.trb-c-t{font-size:15px}
@@ -1203,7 +1204,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.15.0</p>
+    <p class="sub">Network Asset Manager · v9.15.1</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1219,7 +1220,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.15.0</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.15.1</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -2052,7 +2053,7 @@ Object.assign(I18N.en, {
   trb_btn:'Projects', trb_title:'Projects in progress', trb_sub:'Progress, timeline, daily log, delays and what is missing on each project.', trb_nuevo:'New project', trb_editar:'Edit project',
   trb_missing:'The projects table is missing. Run supabase-trabajos.sql in Supabase > SQL Editor.', trb_vacio:'There are no projects yet.', trb_buscar:'Search project, client, lead…',
   trb_k_atr:'late', trb_k_falt:'missing items', trb_k_ret:'delay this month (ours / client)',
-  trf_activos:'Active', trf_atrasados:'⚠ Late', trf_todos:'All', trf_pendiente:'Not started', trf_en_proceso:'In progress', trf_pausado:'Paused', trf_terminado:'Done', trf_cancelado:'Canceled',
+  trf_activos:'Active', trf_atrasados:'⚠ Late', trf_todos:'All', trf_pendiente:'Not started', trf_en_proceso:'In progress', trf_pausado:'Paused', trf_terminado:'Done', trb_hechos:'Finished projects ({n})', trb_sin_activos:'No active projects right now. Finished ones are below.', trf_cancelado:'Canceled',
   'tre.pendiente':'Not started', 'tre.en_proceso':'In progress', 'tre.pausado':'Paused', 'tre.terminado':'Done', 'tre.cancelado':'Canceled',
   trb_atrasado:'{n} day(s) late', trb_faltan_d:'{n} day(s) left', trb_n_falt:'{n} item(s) missing', trb_hoy:'today',
   trb_ritmo_mal:'{t}% of the time used and it is at {p}%: behind schedule.', trb_ritmo_bien:'{t}% of the time used and it is at {p}%: ahead of schedule.', trb_ritmo_ok:'{t}% of the time used and it is at {p}%: on time.',
@@ -2354,7 +2355,7 @@ Object.assign(I18N.es, {
   trb_btn:'Proyectos', trb_title:'Proyectos en proceso', trb_sub:'Avance, línea de tiempo, diario de obra, retrasos y lo que falta en cada proyecto.', trb_nuevo:'Nuevo proyecto', trb_editar:'Editar proyecto',
   trb_missing:'Falta la tabla de proyectos. Corre supabase-trabajos.sql en Supabase > SQL Editor.', trb_vacio:'Todavía no hay proyectos.', trb_buscar:'Buscar proyecto, cliente, responsable…',
   trb_k_atr:'atrasados', trb_k_falt:'cosas que faltan', trb_k_ret:'retraso este mes (nuestro / cliente)',
-  trf_activos:'Activos', trf_atrasados:'⚠ Atrasados', trf_todos:'Todos', trf_pendiente:'Por empezar', trf_en_proceso:'En proceso', trf_pausado:'Pausados', trf_terminado:'Terminados', trf_cancelado:'Cancelados',
+  trf_activos:'Activos', trf_atrasados:'⚠ Atrasados', trf_todos:'Todos', trf_pendiente:'Por empezar', trf_en_proceso:'En proceso', trf_pausado:'Pausados', trf_terminado:'Terminados', trb_hechos:'Proyectos terminados ({n})', trb_sin_activos:'No hay proyectos activos ahora. Los terminados están abajo.', trf_cancelado:'Cancelados',
   'tre.pendiente':'Por empezar', 'tre.en_proceso':'En proceso', 'tre.pausado':'Pausado', 'tre.terminado':'Terminado', 'tre.cancelado':'Cancelado',
   trb_atrasado:'{n} día(s) atrasado', trb_faltan_d:'faltan {n} día(s)', trb_n_falt:'faltan {n} cosa(s)', trb_hoy:'hoy',
   trb_ritmo_mal:'Se ha usado el {t}% del tiempo y va en {p}%: va atrasado.', trb_ritmo_bien:'Se ha usado el {t}% del tiempo y va en {p}%: va adelantado.', trb_ritmo_ok:'Se ha usado el {t}% del tiempo y va en {p}%: va a tiempo.',
@@ -5879,6 +5880,18 @@ function renderTrabajos(){
   const lista = trabajos.filter(pasa).sort((a, b) => (trbAtraso(b) - trbAtraso(a)) || String(a.fecha_fin_est || '9').localeCompare(String(b.fecha_fin_est || '9')));
   const act = trabajos.filter(trbActivo), atr = trabajos.filter(j => trbAtraso(j) > 0), faltP = trbFalt.filter(f => !['recibido', 'resuelto'].includes(f.estado) && trabajos.some(j => j.id === f.trabajo_id && trbActivo(j)));
   const ret = {}; trbDiario.filter(d => +d.retraso_horas > 0 && d.fecha >= hoy.slice(0, 7) + '-01').forEach(d => ret[d.retraso_causa || 'otro'] = (ret[d.retraso_causa || 'otro'] || 0) + +d.retraso_horas);
+  const card = j => { const p = trbPct(j), a = trbAtraso(j), r = trbRitmo(j), fp = trbFaltPend(j.id), ult = trbDiario.find(d => d.trabajo_id === j.id);
+        return `<div class="trb-card ${a ? 'atr' : ''}" onclick="TRB.id='${j.id}';TRB.tab='diario';renderTrabajos();window.scrollTo({top:0})">
+          <div class="trb-c-h"><span class="mono muted">${j.numero != null ? '#' + j.numero : ''}</span>${trbEstB(j.estado)}</div>
+          <b class="trb-c-t">${esc(j.titulo)}</b><div class="muted">🏢 ${esc(j.cliente)}${j.responsable ? ' · 👷 ' + esc(j.responsable) : ''}</div>
+          <div class="trb-c-p"><span class="mono"><b>${p}%</b></span>${trbBarra(p, a ? 'atr' : r && r.dif < -10 ? 'lento' : '')}</div>
+          <div class="trb-c-f">${j.fecha_inicio || j.fecha_fin_est ? `📅 ${trbFecha(j.fecha_inicio)} → ${trbFecha(j.fecha_fin_est)}` : ''}
+            ${a ? `<span class="trb-atr">⚠ ${t('trb_atrasado', { n: a })}</span>` : r && j.fecha_fin_est ? `<span class="muted">${t('trb_faltan_d', { n: Math.max(0, trbDias(hoy, j.fecha_fin_est)) })}</span>` : ''}</div>
+          <div class="trb-c-f">${fp.length ? `<span class="trb-falt ${fp.some(f => f.urgente) ? 'urg' : ''}">🧰 ${t('trb_n_falt', { n: fp.length })}</span>` : ''}${ult ? `<span class="muted">📓 ${trbFecha(ult.fecha)}</span>` : ''}</div></div>`; };
+  // ✅ terminados: siempre a la vista debajo de los activos (los más recientes primero)
+  const hechos = TRB.estado === 'activos' ? trabajos.filter(j => j.estado === 'terminado' && (!q || nrm([j.numero, j.cliente, j.titulo, j.responsable, j.equipo, j.direccion].join(' ')).includes(q)))
+    .sort((a, b) => String(b.fecha_fin_real || b.fecha_fin_est || '').localeCompare(String(a.fecha_fin_real || a.fecha_fin_est || ''))) : [];
+  const hechosHTML = hechos.length ? `<details class="trb-hechos" ${TRB.verHechos !== false ? 'open' : ''} ontoggle="TRB.verHechos=this.open"><summary>✅ ${t('trb_hechos', { n: hechos.length })}</summary><div class="trb-grid">${hechos.map(card).join('')}</div></details>` : '';
   const chip = (k, n) => `<span class="chip ${TRB.estado === k ? 'on' : ''}" onclick="TRB.estado='${k}';renderTrabajos()">${t('trf_' + k)}${n != null ? ` (${n})` : ''}</span>`;
   ponVista(el, `<div class="cl-head"><button class="backbtn" onclick="cerrarTrabajos()">← ${t('clients_title')}</button>
       <div class="cl-info"><h2>🛠 ${t('trb_title')}</h2><div class="muted">${t('trb_sub')}</div></div>
@@ -5890,15 +5903,8 @@ function renderTrabajos(){
       <div class="stk-kpi"><b>${Math.round((ret.nuestro || 0) * 10) / 10} h / ${Math.round((ret.cliente || 0) * 10) / 10} h</b><span>${t('trb_k_ret')}</span></div></div>
     <div class="panel"><div class="stk-filtros"><div class="search"><input enterkeyhint="search" value="${esc(TRB.q)}" placeholder="${esc(t('trb_buscar'))}" oninput="TRB.q=this.value;busca(renderTrabajos)"></div>
       <div class="stats">${chip('activos', act.length)}${chip('atrasados', atr.length)}${TRB_ESTADOS.map(e => chip(e, trabajos.filter(j => j.estado === e).length)).join('')}${chip('todos', trabajos.length)}</div></div>
-      ${lista.length ? `<div class="trb-grid">${lista.map(j => { const p = trbPct(j), a = trbAtraso(j), r = trbRitmo(j), fp = trbFaltPend(j.id), ult = trbDiario.find(d => d.trabajo_id === j.id);
-        return `<div class="trb-card ${a ? 'atr' : ''}" onclick="TRB.id='${j.id}';TRB.tab='diario';renderTrabajos();window.scrollTo({top:0})">
-          <div class="trb-c-h"><span class="mono muted">${j.numero != null ? '#' + j.numero : ''}</span>${trbEstB(j.estado)}</div>
-          <b class="trb-c-t">${esc(j.titulo)}</b><div class="muted">🏢 ${esc(j.cliente)}${j.responsable ? ' · 👷 ' + esc(j.responsable) : ''}</div>
-          <div class="trb-c-p"><span class="mono"><b>${p}%</b></span>${trbBarra(p, a ? 'atr' : r && r.dif < -10 ? 'lento' : '')}</div>
-          <div class="trb-c-f">${j.fecha_inicio || j.fecha_fin_est ? `📅 ${trbFecha(j.fecha_inicio)} → ${trbFecha(j.fecha_fin_est)}` : ''}
-            ${a ? `<span class="trb-atr">⚠ ${t('trb_atrasado', { n: a })}</span>` : r && j.fecha_fin_est ? `<span class="muted">${t('trb_faltan_d', { n: Math.max(0, trbDias(hoy, j.fecha_fin_est)) })}</span>` : ''}</div>
-          <div class="trb-c-f">${fp.length ? `<span class="trb-falt ${fp.some(f => f.urgente) ? 'urg' : ''}">🧰 ${t('trb_n_falt', { n: fp.length })}</span>` : ''}${ult ? `<span class="muted">📓 ${trbFecha(ult.fecha)}</span>` : ''}</div></div>`; }).join('')}</div>`
-      : `<div class="act-empty">🛠 ${trabajos.length ? t('stk_nada') : t('trb_vacio')}<br>${trabajos.length ? '' : `<button class="primary" style="margin-top:10px" onclick="trbForm()">＋ ${t('trb_nuevo')}</button>`}</div>`}</div>`}`);
+      ${lista.length ? `<div class="trb-grid">${lista.map(card).join('')}</div>`
+      : `<div class="act-empty">🛠 ${!trabajos.length ? t('trb_vacio') : TRB.estado === 'activos' && !q ? t('trb_sin_activos') : t('stk_nada')}<br>${trabajos.length ? '' : `<button class="primary" style="margin-top:10px" onclick="trbForm()">＋ ${t('trb_nuevo')}</button>`}</div>`}${hechosHTML}</div>`}`);
 }
 
 /* ---- Un trabajo ---- */

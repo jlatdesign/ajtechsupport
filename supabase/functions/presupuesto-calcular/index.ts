@@ -146,7 +146,7 @@ function prCalcInst(d, C){
   // Materiales
   const M = C.mat, pieCable = n0(M[s.cable] ?? M.cat6), pies = Math.ceil(runs * corrida * (1 + n0(M.desperdicio) / 100));
   const mats = [
-    ['m_cable', pies, pieCable, 'ft'], ['m_jack', runs, M.jack], ['m_placa', q.drop_pared, M.placa], ['m_caja', q.drop_techo + q.cam_int + q.cam_ext, M.caja],
+    n0(s.cajas) > 0 ? ['m_cable', Math.ceil(n0(s.cajas)), pieCable * 1000, 'caja'] : ['m_cable', pies, pieCable, 'ft'], ['m_jack', runs, M.jack], ['m_placa', q.drop_pared, M.placa], ['m_caja', q.drop_techo + q.cam_int + q.cam_ext, M.caja],
     ['m_patch', paneles, M.patch24], ['m_cordon', runs * 2, M.cordon], ['m_jhook', s.techo === 'falso' || s.techo === 'abierto' ? Math.ceil(runs * corrida * (1 - cond) / 5 / 8) : 0, M.jhook],
     ['m_emt', Math.ceil(runs * corrida * cond), M.emt, 'ft'], ['m_fibra', q.fibra * Math.max(150, corrida * 2), M.fibra_pie, 'ft'], ['m_fibra_term', q.fibra * 2, M.fibra_term], ['m_rack', q.rack, M.rack]
   ].filter(m => m[1] > 0).map(([k, qty, p, u]) => ({ k, qty, p: n0(p), u: u || 'u', tot: qty * n0(p) }));

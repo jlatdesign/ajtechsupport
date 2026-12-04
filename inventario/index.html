@@ -1204,7 +1204,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.15.1</p>
+    <p class="sub">Network Asset Manager · v9.16.0</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1220,7 +1220,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.15.1</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.16.0</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -2667,7 +2667,7 @@ Object.assign(I18N.es, {
   'pr_tab.datos':'Sitio y puntos', 'pr_tab.equipos':'Equipos y materiales', 'pr_tab.plano':'Plano', 'pr_tab.cliente':'Texto para el cliente',
   pr_existing:'Cliente del inventario', pr_prospect_msg:'Cliente nuevo (prospecto). Si lo ganas, con "Crear cliente" pasa al inventario.',
   pr_sitio:'El sitio', pr_tipo:'Tipo de lugar', pr_area:'Tamaño (pies²)', pr_dim:'Medidas del lugar', pr_dim_largo:'Largo', pr_dim_ancho:'Ancho', pr_dim_alto:'Alto', pr_dim_h:'Pon el largo y el ancho y el tamaño (pies²) se calcula solo. El alto sale de "Altura del techo".', pr_altura:'Altura del techo (ft)', pr_techo:'Tipo de techo', pr_dif:'Dificultad', pr_horario:'Horario',
-  pr_cable:'Cable', pr_conduit:'% en tubo (conduit)', pr_racks:'Racks / IDF', pr_corrida:'Largo promedio por punto (ft)', pr_auto:'auto',
+  pr_cable:'Cable', pr_conduit:'% en tubo (conduit)', pr_racks:'Racks / IDF', pr_corrida:'Largo promedio por punto (ft)', pr_cajas:'Cable en cajas de 1000 ft', pr_cajas_ph:'por pie (≈ {n} caja/s)', pr_caja_u:'caja(s) de 1000 ft', pr_auto:'auto',
   'prt.oficina':'Oficina', 'prt.almacen':'Almacén (WH)', 'prt.mixto':'Almacén + oficina', 'prt.retail':'Tienda / retail', 'prt.exterior':'Exterior / patio',
   'prc.falso':'Techo falso (drop ceiling)', 'prc.drywall':'Drywall / techo duro', 'prc.abierto':'Estructura abierta (vigas)', 'prc.concreto':'Concreto',
   'prd.facil':'Fácil', 'prd.normal':'Normal', 'prd.dificil':'Difícil (obstáculos, operación activa)', 'prh.normal':'Horario normal', 'prh.fuera':'Fuera de horario / fin de semana', 'prh.mixto':'Las dos (parte normal, parte fuera de horario)', prh_pct:'% de horas fuera de horario', prh_pdf:'Horario mixto ({f}% de las horas fuera de horario)',
@@ -2732,7 +2732,7 @@ Object.assign(I18N.en, {
   'pr_tab.datos':'Site and points', 'pr_tab.equipos':'Equipment and materials', 'pr_tab.plano':'Floor plan', 'pr_tab.cliente':'Text for the client',
   pr_existing:'Client from the inventory', pr_prospect_msg:'New client (prospect). If you win it, "Create client" moves it to the inventory.',
   pr_sitio:'The site', pr_tipo:'Type of place', pr_area:'Size (sq ft)', pr_dim:'Site dimensions', pr_dim_largo:'Length', pr_dim_ancho:'Width', pr_dim_alto:'Height', pr_dim_h:'Enter length and width and the size (sq ft) is calculated automatically. Height comes from "Ceiling height".', pr_altura:'Ceiling height (ft)', pr_techo:'Ceiling type', pr_dif:'Difficulty', pr_horario:'Schedule',
-  pr_cable:'Cable', pr_conduit:'% in conduit', pr_racks:'Racks / IDF', pr_corrida:'Average run per point (ft)', pr_auto:'auto',
+  pr_cable:'Cable', pr_conduit:'% in conduit', pr_racks:'Racks / IDF', pr_corrida:'Average run per point (ft)', pr_cajas:'Cable in 1000 ft boxes', pr_cajas_ph:'by the foot (≈ {n} box/es)', pr_caja_u:'1000 ft box(es)', pr_auto:'auto',
   'prt.oficina':'Office', 'prt.almacen':'Warehouse', 'prt.mixto':'Warehouse + office', 'prt.retail':'Store / retail', 'prt.exterior':'Outdoor / yard',
   'prc.falso':'Drop ceiling', 'prc.drywall':'Drywall / hard lid', 'prc.abierto':'Open structure (joists)', 'prc.concreto':'Concrete',
   'prd.facil':'Easy', 'prd.normal':'Normal', 'prd.dificil':'Hard (obstacles, active operation)', 'prh.normal':'Business hours', 'prh.fuera':'After hours / weekend', 'prh.mixto':'Both (part business hours, part after hours)', prh_pct:'% of hours after hours', prh_pdf:'Mixed schedule ({f}% of hours after hours)',
@@ -5297,7 +5297,7 @@ function prCalcInst(d, C){
   // Materiales
   const M = C.mat, pieCable = n0(M[s.cable] ?? M.cat6), pies = Math.ceil(runs * corrida * (1 + n0(M.desperdicio) / 100));
   const mats = [
-    ['m_cable', pies, pieCable, 'ft'], ['m_jack', runs, M.jack], ['m_placa', q.drop_pared, M.placa], ['m_caja', q.drop_techo + q.cam_int + q.cam_ext, M.caja],
+    n0(s.cajas) > 0 ? ['m_cable', Math.ceil(n0(s.cajas)), pieCable * 1000, 'caja'] : ['m_cable', pies, pieCable, 'ft'], ['m_jack', runs, M.jack], ['m_placa', q.drop_pared, M.placa], ['m_caja', q.drop_techo + q.cam_int + q.cam_ext, M.caja],
     ['m_patch', paneles, M.patch24], ['m_cordon', runs * 2, M.cordon], ['m_jhook', s.techo === 'falso' || s.techo === 'abierto' ? Math.ceil(runs * corrida * (1 - cond) / 5 / 8) : 0, M.jhook],
     ['m_emt', Math.ceil(runs * corrida * cond), M.emt, 'ft'], ['m_fibra', q.fibra * Math.max(150, corrida * 2), M.fibra_pie, 'ft'], ['m_fibra_term', q.fibra * 2, M.fibra_term], ['m_rack', q.rack, M.rack]
   ].filter(m => m[1] > 0).map(([k, qty, p, u]) => ({ k, qty, p: n0(p), u: u || 'u', tot: qty * n0(p) }));
@@ -6259,7 +6259,7 @@ async function trmDelPresu(id){
     const x = trmBuscaStock(d, clave);
     if (uni === 'ft' && trmEsCable(d)){ const pc = trmPorCaja({ d }, x); L.push({ d, cant: Math.ceil(+cant / pc), uni: t('trm_cajas'), pc, sid: x?.id || null, sac: 0, ok: false, nota: t('trm_de_ft', { n: trmFmt(Math.round(+cant)), pc: trmFmt(pc) }) }); return; }
     L.push({ d, cant: Math.round(+cant * 100) / 100, uni, sid: x?.id || null, sac: 0, ok: false, nota }); };
-  (R.mats || []).forEach(m => add(m.k ? (m.k === 'm_cable' ? t('m_cable') + ' ' + t('prk.' + (P.d.sitio?.cable || 'cat6')) : t(m.k).replace(/\s*\(.*\)$/, '')) : m.d, m.qty, m.u === 'ft' ? 'ft' : '', TRM_CLAVE[m.k], ''));
+  (R.mats || []).forEach(m => add(m.k ? (m.k === 'm_cable' ? t('m_cable') + ' ' + t('prk.' + (P.d.sitio?.cable || 'cat6')) : t(m.k).replace(/\s*\(.*\)$/, '')) : m.d, m.qty, (m.u === 'ft' ? 'ft' : m.u === 'caja' ? t('pr_caja_u', { n: m.qty }) : ''), TRM_CLAVE[m.k], ''));
   (R.eqs || []).forEach(e => add(e.m, e.qty, '', null, t('trm_equipo')));
   if (L.length === antes && !confirm(t('trm_nada_presu'))) return;
   if (await trmGuardar(id, L)) toast(t('trm_traidos', { n: L.length - antes }));
@@ -6832,6 +6832,7 @@ function renderPrTab(){
         <label><span>${t('pr_conduit')}</span>${prNum('s.conduit', s.conduit, 'max="100"')}</label>
         <label><span>${t('pr_racks')}</span>${prNum('s.racks', s.racks)}</label>
         <label><span>${t('pr_corrida')}</span>${prNum('s.corrida', s.corrida, `placeholder="${esc(t('pr_auto'))}: ${R.corridaAuto} ft"`)}</label>
+        <label><span>${t('pr_cajas')}</span>${prNum('s.cajas', s.cajas, `step="1" placeholder="${esc(t('pr_cajas_ph', { n: Math.max(1, Math.ceil(n0(R.pies) / 1000)) }))}"`)}</label>
       </div><div class="pr-hint" id="prFactores"></div>${prDimHTML(s)}</div>
       <div class="panel"><h4 class="cl-h4">🔌 ${t('pr_puntos')}</h4><div class="pr-puntos">
         ${PR_PUNTOS.map(([k, ic]) => `<label class="pr-pt"><span>${ic} ${t('prp.' + k)}</span>${prNum('q.' + k, d.q[k])}<small class="muted">${t('prp_h.' + k)}</small></label>`).join('')}
@@ -6847,7 +6848,7 @@ function renderPrTab(){
         <div class="row" style="margin-top:8px"><button class="sm" onclick="prEqAdd()">＋ ${t('pr_eq_add')}</button>${prTipo(d) === 'instalacion' ? `<button class="sm" onclick="prEqSugerir()">✨ ${t('pr_eq_sug')}</button>` : ''}</div></div>
       <div class="panel"><h4 class="cl-h4">🧰 ${t('pr_mat')} ${PERM.admin ? `<small class="muted">${t(prTipo(d) === 'instalacion' ? 'pr_mat_s' : 'pr_mat_s2', { p: C.margen_mat })}</small>` : ''}</h4>
         ${prTipo(d) !== 'instalacion' ? '' : `<table class="net-tbl pr-mat"><thead><tr><th>${t('pr_item')}</th><th>${t('pr_cant')}</th>${PERM.admin ? `<th>${t('pr_unit')}</th><th>${t('pr_costo')}</th>` : ''}</tr></thead><tbody>
-        ${R.mats.filter(m => m.k).map(m => `<tr><td>${esc(t(m.k))}</td><td class="mono">${m.qty.toLocaleString('en-US')} ${m.u === 'ft' ? 'ft' : ''}</td>${PERM.admin ? `<td class="mono">${money(m.p * 100) === '$0' ? '' : '$' + m.p.toFixed(2)}</td><td class="mono">${money(m.tot)}</td>` : ''}</tr>`).join('')}
+        ${R.mats.filter(m => m.k).map(m => `<tr><td>${esc(t(m.k))}</td><td class="mono">${m.qty.toLocaleString('en-US')} ${(m.u === 'ft' ? 'ft' : m.u === 'caja' ? t('pr_caja_u', { n: m.qty }) : '')}</td>${PERM.admin ? `<td class="mono">${money(m.p * 100) === '$0' ? '' : '$' + m.p.toFixed(2)}</td><td class="mono">${money(m.tot)}</td>` : ''}</tr>`).join('')}
         ${PERM.admin ? `<tr><td>${t('pr_misc', { p: C.mat.misc })}</td><td></td><td></td><td class="mono">${money(R.matMisc)}</td></tr>` : ''}</tbody></table>`}
         <div class="muted" style="margin:10px 0 4px">${t('pr_mat_extra')}</div><div id="prMatRows">${jArr(d.mat_extra).map((m, i) => prMatFila(m, i)).join('')}</div>
         <button class="sm" onclick="prMatAdd()">＋ ${t('pr_mat_add')}</button></div>`;
@@ -7171,7 +7172,7 @@ async function prPdf(){
   }
   const cargosHtml = tp === 'libre' ? '' : R.cargos.map(([k, v]) => { const x = partes(k), q = n0(String(x.qty).replace(/,/g, '')); return fila(esc(x.p), esc(x.det), x.qty, q > 1 ? M(v / q) : '', M(v)); }).join('');
   const equipos = R.eqs.map(e => fila(esc(e.m), '', nf(e.qty), M(e.p * (1 + n0(C.margen_eq) / 100)), M(e.tot * (1 + n0(C.margen_eq) / 100)))).join('');
-  const mats = R.matVenta ? (d.pdf_mat ? R.mats.map(m => fila(esc(m.k ? t(m.k) : m.d), '', m.qty.toLocaleString('en-US') + (m.u === 'ft' ? ' <small class="u">ft</small>' : ''), '', '')).join('') : '') + fila(`<b>${t(tp === 'instalacion' ? 'pr_mat_inst' : 'pr_mat')}</b>`, '', '', '', MC(R.matVenta), 'sub') : '';
+  const mats = R.matVenta ? (d.pdf_mat ? R.mats.map(m => fila(esc(m.k ? t(m.k) : m.d), '', m.qty.toLocaleString('en-US') + (m.u === 'ft' || m.u === 'caja' ? ` <small class="u">${(m.u === 'ft' ? 'ft' : m.u === 'caja' ? t('pr_caja_u', { n: m.qty }) : '')}</small>` : ''), '', '')).join('') : '') + fila(`<b>${t(tp === 'instalacion' ? 'pr_mat_inst' : 'pr_mat')}</b>`, '', '', '', MC(R.matVenta), 'sub') : '';
   // ---- Resumen
   const rec = jArr(R.rec), recMes = rec.filter(r => r[2] === 'mes').reduce((a, r) => a + r[1], 0), recAnio = rec.filter(r => r[2] === 'anio').reduce((a, r) => a + r[1], 0);
   const sr = (k, v, cls = '') => `<tr class="${cls}"><td>${k}</td><td class="n">${v}</td></tr>`;

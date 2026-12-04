@@ -72,10 +72,13 @@ const prSepararConf = datos => { const pub = JSON.parse(JSON.stringify(jObj(dato
   return { pub, priv }; };
 // Parte un presupuesto: tarifa, salario, % de ganancia y precios por línea van a presupuesto_priv
 const prSepararDatos = d => { const sinP = a => jArr(a).map(({ p, ...x }) => x), conP = (a, k) => jArr(a).filter(x => n0(x.p)).map(x => ({ [k]: x[k], p: x.p }));
-  const { tarifa, salario, meta, ...pub } = d; ['equipos', 'mat_extra', 'partidas'].forEach(k => { if (pub[k] !== undefined) pub[k] = sinP(pub[k]); });
-  return { pub, priv: { tarifa, salario, meta, precios: { eq: conP(d.equipos, 'm'), mat: conP(d.mat_extra, 'd'), par: conP(d.partidas, 'd') } } }; };
+  const { tarifa, salario, meta, det, ...pub } = d; ['equipos', 'mat_extra', 'partidas'].forEach(k => { if (pub[k] !== undefined) pub[k] = sinP(pub[k]); });
+  if (pub.lineas !== undefined) pub.lineas = jArr(pub.lineas).map(({ c, mg, ...x }) => x);
+  const lin = jArr(d.lineas).filter(l => l.id && (n0(l.c) || (l.mg !== '' && l.mg != null))).map(l => ({ id: l.id, c: l.c, mg: l.mg ?? '' }));
+  return { pub, priv: { tarifa, salario, meta, det, precios: { eq: conP(d.equipos, 'm'), mat: conP(d.mat_extra, 'd'), par: conP(d.partidas, 'd'), det: lin } } }; };
 const prPonP = (a, ps, k) => { const r = jArr(ps).slice(); return jArr(a).map(x => { if (n0(x.p)) return x; const i = r.findIndex(y => y[k] === x[k]); return i < 0 ? x : { ...x, p: r.splice(i, 1)[0].p }; }); };
-const prUnirDatos = (d, pv) => { const v = jObj(pv), c = jObj(v.precios), r = { ...d }; ['tarifa', 'salario', 'meta'].forEach(k => { if (v[k] != null) r[k] = v[k]; });
+const prUnirDatos = (d, pv) => { const v = jObj(pv), c = jObj(v.precios), r = { ...d }; ['tarifa', 'salario', 'meta', 'det'].forEach(k => { if (v[k] != null) r[k] = v[k]; });
+  if (d.lineas){ const pl = Object.fromEntries(jArr(c.det).map(x => [x.id, x])); r.lineas = jArr(d.lineas).map(l => pl[l.id] ? { ...l, c: l.c ?? pl[l.id].c, mg: l.mg ?? pl[l.id].mg } : l); }
   if (d.equipos) r.equipos = prPonP(d.equipos, c.eq, 'm'); if (d.mat_extra) r.mat_extra = prPonP(d.mat_extra, c.mat, 'd'); if (d.partidas) r.partidas = prPonP(d.partidas, c.par, 'd'); return r; };
 // Un equipo sin precio (lo agregó un operador) toma el de la lista
 const prConPrecios = (d, C) => ({ ...d, equipos: jArr(d.equipos).map(e => n0(e.p) ? e : { ...e, p: C.equipos.find(x => x.m === e.m)?.p ?? e.p }) });
@@ -194,7 +197,7 @@ const PR_TT = {
   msp: { salario: 0, tarifa: 0, nivel: { basico: 0, estandar: 0, premium: 0 }, servidor: { basico: 0, estandar: 0, premium: 0 }, red: 0, impresora: 0, sitio: 0, backup_tb: 0, m365: 0,
     onb_u: .5, onb_pc: .5, onb_s: 3, onb_base: 4 },
   libre: { salario: 0, tarifa: 0 } };
-const PR_TRABAJOS = [['instalacion', '🏗'], ['desmontaje', '📦'], ['mudanza', '🚚'], ['reparacion', '🔧'], ['web', '🌐'], ['software', '💻'], ['msp', '🛡'], ['libre', '✏️']];
+const PR_TRABAJOS = [['instalacion', '🏗'], ['desmontaje', '📦'], ['mudanza', '🚚'], ['reparacion', '🔧'], ['web', '🌐'], ['software', '💻'], ['msp', '🛡'], ['libre', '✏️'], ['detallado', '📋']];
 const PR_CAMPO = ['instalacion', 'desmontaje', 'mudanza'];   // trabajos en sitio (con plano, altura, cuadrilla)
 const prTipo = d => d?.tipo || 'instalacion';
 const prIc = tp => (PR_TRABAJOS.find(x => x[0] === tp) || ['', '📄'])[1];
@@ -225,8 +228,25 @@ const prCrew = (total, minP, d, C, maxDias = 10) => { const hd = n0(C.horas_dia)
   let pers = n0(d.personas); if (!pers){ pers = minP; while (pers < 6 && dc(pers) > maxDias) pers++; }
   return { pers, dias: dc(pers), semanas: dc(pers) / 5, tablaP: [1, 2, 3, 4, 5, 6].filter(p => p >= minP).map(p => ({ p, dias: dc(p) })) }; };
 
+// 📋 Detallado: líneas a mano como una hoja de cálculo. Costo + % de ganancia; la mano de obra va a precio fijo (sin ganancia).
+// Los % de este presupuesto (d.det) son privados; si están vacíos se usan los de ⚙ Precios y tiempos.
+const prDetCfg = (d, C) => { const a = jObj(d.det), v = (k, def) => a[k] === '' || a[k] == null ? def : n0(a[k]);
+  return { mg: v('mg', n0(C.margen_eq)), mg_h: v('mg_h', n0(C.margen_eq)), cont: v('cont', n0(C.contingencia)), tax: v('tax', n0(C.impuesto)) }; };
+const prR2 = v => Math.round(v * 100) / 100;
+function prCalcDet(d, C){
+  const A = prDetCfg(d, C);
+  const det = jArr(d.lineas).filter(l => (l.d || l.m) && n0(l.qty)).map(l => { const qty = n0(l.qty), c = n0(l.c), mo = l.k === 'mo';
+    const pct = mo ? 0 : l.mg === '' || l.mg == null ? (l.k === 'hw' ? A.mg_h : A.mg) : n0(l.mg), pu = mo ? c : prR2(c * (1 + pct / 100));
+    return { ...l, qty, c, pct, pu, costo: qty * c, venta: prR2(qty * pu) }; });
+  const suma = f => prR2(det.reduce((a, l) => a + f(l), 0));
+  const venta = suma(l => l.k === 'mo' ? 0 : l.venta), mano = suma(l => l.k === 'mo' ? l.venta : 0), costo = suma(l => l.costo);
+  const conting = prR2((venta + mano) * A.cont / 100), impuesto = prR2(venta * A.tax / 100), total$ = prR2(venta + mano + conting + impuesto);
+  return { tipo: 'detallado', det, A, s: {}, q: {}, hl: [], base: 0, total: 0, pers: 1, dias: 0, semanas: 0, tablaP: [], minP: 1, ap: d.aprendido || { f: 1, n: 0 }, tarifa: 0, tarifaBase: 0,
+    mano, eqs: [], eqCosto: 0, eqVenta: venta, mats: [], matSub: 0, matMisc: 0, matCosto: 0, matVenta: 0, cargos: [], cargosT: 0, conting, impuesto, total$, costo, ganancia: prR2(total$ - impuesto - costo), fm: 1, margen$: 0, rec: [] };
+}
 function prCalcular(d, C = prConf()){
   d = prConPrecios(d, C); const tp = prTipo(d);
+  if (tp === 'detallado') return prCalcDet(d, C);
   if (tp === 'instalacion'){ const R = prCalcInst(d, n0(d.tarifa) ? { ...C, tarifa: n0(d.tarifa) } : C);
     R.tipo = tp; R.hl = [[t('pr_h_cable', { n: R.runs, f: R.corrida }), R.h.cable, 'cable'], [t('pr_h_mont'), R.h.montaje, 'montaje'], [t('pr_h_eq'), R.h.equipos, 'equipos'], [t('pr_h_survey'), R.h.survey, 'survey'], [t('pr_extra_h'), R.h.extra, 'extra'], [t('pr_h_pm', { p: C.t.pm }), R.h.pm, 'pm']].filter(x => x[1]);
     R.cargos = R.renta ? [[t('pr_renta_l', { l: t('prl.' + R.lift) }), R.renta]] : []; R.cargosT = R.renta; R.campo = true; return R; }
@@ -338,7 +358,7 @@ Deno.serve(async (req) => {
     const horas = +R.total.toFixed(2), semanas = +(R.semanas || 0).toFixed(2);
 
     // 5) Guarda: lo privado solo en la tabla del admin
-    const up = await sb.from("presupuesto_priv").upsert({ presupuesto_id: p.data.id, totales: { total: Math.round(R.total$), mano: Math.round(R.mano), mensual } });
+    const up = await sb.from("presupuesto_priv").upsert({ presupuesto_id: p.data.id, totales: { total: Math.round(R.total$ * 100) / 100, mano: Math.round(R.mano * 100) / 100, mensual } });
     if (up.error) return json({ error: up.error.message }, 500);
     if (p.data.estado !== "completado") {
       await sb.from("presupuestos").update({ horas_est: horas, totales: { ...jObj(p.data.totales), horas, personas: R.pers, dias: R.dias, semanas, factor: R.ap.f || 1 } }).eq("id", p.data.id);

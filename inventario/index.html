@@ -494,6 +494,7 @@ body.p-noexport [onclick="exportActCSV()"],body.p-noexport #migrarBtn{display:no
 .u-online i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .u-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .emp-logo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.emp-prev{width:220px;height:96px;display:grid;place-items:center;background:#fff;border:1px dashed var(--line-strong);border-radius:10px;padding:10px;color:#6b7280;font-size:12px;text-align:center}.emp-prev img{max-width:100%;max-height:100%;object-fit:contain}
+.pr-det-wrap{max-width:100%;overflow-x:auto}.pr-det{min-width:1300px}.pr-det .l-sec{min-width:120px}.pr-det .l-k{min-width:150px}.pr-det td{padding:3px 4px;vertical-align:middle}.pr-det input,.pr-det select{width:100%;min-width:0;padding:6px 7px}.pr-det .l-d{min-width:230px}.pr-det .l-m,.pr-det .l-n{min-width:130px}.pr-det .l-q,.pr-det .l-mg{max-width:70px}.pr-det .l-c{max-width:95px}.pr-det .l-t{white-space:nowrap;text-align:right}
 .emisor{display:flex;gap:6px;align-items:center}.emisor select{flex:1;min-width:0}
 .btn-file{display:inline-flex;align-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-right:6px}.btn-file input{position:absolute;opacity:0;width:1px;height:1px}.btn-file:focus-within{outline:2px solid var(--c1);outline-offset:2px}
 .u-ajustes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1204,7 +1205,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.16.0</p>
+    <p class="sub">Network Asset Manager · v9.17.0</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1220,7 +1221,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.16.0</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.17.0</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -2788,7 +2789,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.es, {
   pr_trabajo_t:'Tipo de trabajo', 'pr_tab.productos':'Productos y piezas', pr_productos:'Productos / piezas / licencias', pr_mat_s2:'(materiales u otros cargos · margen {p}%)',
   'ptt.instalacion':'Instalación (cableado, cámaras, WiFi)', 'ptt.desmontaje':'Desmontaje / desocupar WH u oficina', 'ptt.mudanza':'Mudanza / reubicación de oficina',
-  'ptt.reparacion':'Reparación (PC, laptop, impresora, servidor)', 'ptt.web':'Diseño web', 'ptt.software':'Desarrollo de software / app', 'ptt.msp':'Soporte mensual (servicios administrados)', 'ptt.libre':'Presupuesto libre',
+  'ptt.reparacion':'Reparación (PC, laptop, impresora, servidor)', 'ptt.web':'Diseño web', 'ptt.software':'Desarrollo de software / app', 'ptt.msp':'Soporte mensual (servicios administrados)', 'ptt.detallado':'Detallado (como Excel)', 'ptd.detallado':'Cada línea a mano: costo, % de ganancia, mano de obra a precio fijo, contingencia e impuesto. Igual que una hoja de cálculo.', 'pr_alcance_ph.detallado':'Qué incluye el trabajo…', 'pr_excl_def.detallado':'Trabajos no descritos en el alcance.', pdt_cfg:'Porcentajes de este presupuesto', pdt_mg:'% ganancia equipos y materiales', pdt_mg_h:'% ganancia herraje de puerta', pdt_cont:'% contingencia', pdt_tax:'% impuesto (sales tax)', pdt_cfg_h:'Vacío = el de ⚙ Precios y tiempos. La contingencia va sobre todo (venta + mano de obra) y el impuesto solo sobre equipos y materiales.', pdt_lineas:'Líneas del presupuesto', pdt_h:'Todo se puede cambiar. El % de cada línea es opcional: vacío usa el % general (o el de herraje). La mano de obra va a precio fijo, sin ganancia. Las notas son internas: no salen en el PDF.', pdt_h_op:'Puedes cambiar las líneas y cantidades; los precios los pone el administrador.', pdt_sec:'Sección', pdt_k:'Tipo', 'pdt_k.eq':'Equipo / material', 'pdt_k.hw':'Herraje de puerta', 'pdt_k.mo':'Mano de obra', pdt_modelo:'Modelo / SKU', pdt_costo:'Costo unit.', pdt_pct:'% gan.', pdt_venta:'Venta', pdt_nota:'Nota interna', pdt_add:'Agregar línea', pdt_r_venta:'Equipos y materiales', pdt_r_costo:'Tu costo', pdt_del:'Quitar línea', 'ptt.libre':'Presupuesto libre',
   'ptd.instalacion':'Puntos de red, AP, cámaras, racks. Altura, techo, lift, materiales y plano.', 'ptd.desmontaje':'Retirar cableado, AP, cámaras y racks, empacar, reciclar y destruir discos.',
   'ptd.mudanza':'Desconectar, empacar, transportar e instalar PCs, impresoras, servidores y red.', 'ptd.reparacion':'Diagnóstico, virus, Windows, SSD, pantallas, impresoras, servidores. En sitio, taller o remoto.',
   'ptd.web':'Páginas, idiomas, tienda, formularios, SEO, hosting, dominio y mantenimiento mensual.', 'ptd.software':'Módulos por tamaño, plataforma, integraciones, QA, gestión, contingencia y soporte anual.',
@@ -2854,7 +2855,7 @@ Object.assign(I18N.es, {
 Object.assign(I18N.en, {
   pr_trabajo_t:'Type of job', 'pr_tab.productos':'Products and parts', pr_productos:'Products / parts / licenses', pr_mat_s2:'(materials or other charges · margin {p}%)',
   'ptt.instalacion':'Installation (cabling, cameras, WiFi)', 'ptt.desmontaje':'Decommission / vacate warehouse or office', 'ptt.mudanza':'Office move / IT relocation',
-  'ptt.reparacion':'Repair (PC, laptop, printer, server)', 'ptt.web':'Web design', 'ptt.software':'Software / app development', 'ptt.msp':'Monthly support (managed services)', 'ptt.libre':'Free-form quote',
+  'ptt.reparacion':'Repair (PC, laptop, printer, server)', 'ptt.web':'Web design', 'ptt.software':'Software / app development', 'ptt.msp':'Monthly support (managed services)', 'ptt.detallado':'Itemized (like Excel)', 'ptd.detallado':'Every line by hand: cost, profit %, labor at a fixed price, contingency and tax. Just like a spreadsheet.', 'pr_alcance_ph.detallado':'What the job includes…', 'pr_excl_def.detallado':'Work not described in the scope.', pdt_cfg:'Percentages for this quote', pdt_mg:'Profit % equipment and materials', pdt_mg_h:'Profit % door hardware', pdt_cont:'Contingency %', pdt_tax:'Sales tax %', pdt_cfg_h:'Empty = the one in ⚙ Prices and times. Contingency applies to everything (sale + labor) and tax only to equipment and materials.', pdt_lineas:'Quote lines', pdt_h:'Everything can be changed. Each line’s % is optional: empty uses the general % (or the hardware one). Labor is a fixed price, with no profit. Notes are internal: they are not printed on the PDF.', pdt_h_op:'You can change lines and quantities; prices are set by the administrator.', pdt_sec:'Section', pdt_k:'Type', 'pdt_k.eq':'Equipment / material', 'pdt_k.hw':'Door hardware', 'pdt_k.mo':'Labor', pdt_modelo:'Model / SKU', pdt_costo:'Unit cost', pdt_pct:'Profit %', pdt_venta:'Sale', pdt_nota:'Internal note', pdt_add:'Add line', pdt_r_venta:'Equipment and materials', pdt_r_costo:'Your cost', pdt_del:'Remove line', 'ptt.libre':'Free-form quote',
   'ptd.instalacion':'Network drops, APs, cameras, racks. Height, ceiling, lift, materials and plan.', 'ptd.desmontaje':'Remove cabling, APs, cameras and racks, pack, recycle and destroy drives.',
   'ptd.mudanza':'Disconnect, pack, move and install PCs, printers, servers and network.', 'ptd.reparacion':'Diagnostics, viruses, Windows, SSD, screens, printers, servers. On-site, shop or remote.',
   'ptd.web':'Pages, languages, store, forms, SEO, hosting, domain and monthly maintenance.', 'ptd.software':'Modules by size, platform, integrations, QA, management, contingency and yearly support.',
@@ -5225,10 +5226,13 @@ const prSepararConf = datos => { const pub = JSON.parse(JSON.stringify(jObj(dato
   return { pub, priv }; };
 // Parte un presupuesto: tarifa, salario, % de ganancia y precios por línea van a presupuesto_priv
 const prSepararDatos = d => { const sinP = a => jArr(a).map(({ p, ...x }) => x), conP = (a, k) => jArr(a).filter(x => n0(x.p)).map(x => ({ [k]: x[k], p: x.p }));
-  const { tarifa, salario, meta, ...pub } = d; ['equipos', 'mat_extra', 'partidas'].forEach(k => { if (pub[k] !== undefined) pub[k] = sinP(pub[k]); });
-  return { pub, priv: { tarifa, salario, meta, precios: { eq: conP(d.equipos, 'm'), mat: conP(d.mat_extra, 'd'), par: conP(d.partidas, 'd') } } }; };
+  const { tarifa, salario, meta, det, ...pub } = d; ['equipos', 'mat_extra', 'partidas'].forEach(k => { if (pub[k] !== undefined) pub[k] = sinP(pub[k]); });
+  if (pub.lineas !== undefined) pub.lineas = jArr(pub.lineas).map(({ c, mg, ...x }) => x);
+  const lin = jArr(d.lineas).filter(l => l.id && (n0(l.c) || (l.mg !== '' && l.mg != null))).map(l => ({ id: l.id, c: l.c, mg: l.mg ?? '' }));
+  return { pub, priv: { tarifa, salario, meta, det, precios: { eq: conP(d.equipos, 'm'), mat: conP(d.mat_extra, 'd'), par: conP(d.partidas, 'd'), det: lin } } }; };
 const prPonP = (a, ps, k) => { const r = jArr(ps).slice(); return jArr(a).map(x => { if (n0(x.p)) return x; const i = r.findIndex(y => y[k] === x[k]); return i < 0 ? x : { ...x, p: r.splice(i, 1)[0].p }; }); };
-const prUnirDatos = (d, pv) => { const v = jObj(pv), c = jObj(v.precios), r = { ...d }; ['tarifa', 'salario', 'meta'].forEach(k => { if (v[k] != null) r[k] = v[k]; });
+const prUnirDatos = (d, pv) => { const v = jObj(pv), c = jObj(v.precios), r = { ...d }; ['tarifa', 'salario', 'meta', 'det'].forEach(k => { if (v[k] != null) r[k] = v[k]; });
+  if (d.lineas){ const pl = Object.fromEntries(jArr(c.det).map(x => [x.id, x])); r.lineas = jArr(d.lineas).map(l => pl[l.id] ? { ...l, c: l.c ?? pl[l.id].c, mg: l.mg ?? pl[l.id].mg } : l); }
   if (d.equipos) r.equipos = prPonP(d.equipos, c.eq, 'm'); if (d.mat_extra) r.mat_extra = prPonP(d.mat_extra, c.mat, 'd'); if (d.partidas) r.partidas = prPonP(d.partidas, c.par, 'd'); return r; };
 // Un equipo sin precio (lo agregó un operador) toma el de la lista
 const prConPrecios = (d, C) => ({ ...d, equipos: jArr(d.equipos).map(e => n0(e.p) ? e : { ...e, p: C.equipos.find(x => x.m === e.m)?.p ?? e.p }) });
@@ -5247,6 +5251,7 @@ const prAjuste = (base, costo, d) => { const g = prMeta(d); return g == null || 
 const prCostoMO = (h, d, C, tp) => h * prSalario(d, C, tp) * (1 + n0(C.cargas) / 100);
 const escalon = (tabla, v) => { const ks = Object.keys(tabla).map(Number).sort((a, b) => a - b); for (const k of ks) if (v <= k) return tabla[k]; return tabla[ks[ks.length - 1]]; };
 const money = v => (v < 0 ? '−' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
+const money2 = v => (v < 0 ? '−' : '') + '$' + Math.abs(+v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const n0 = v => +v || 0;
 const prVer = () => !PERM.roles || PERM.admin || PERM.rol === 'operador';
 
@@ -6261,6 +6266,7 @@ async function trmDelPresu(id){
     L.push({ d, cant: Math.round(+cant * 100) / 100, uni, sid: x?.id || null, sac: 0, ok: false, nota }); };
   (R.mats || []).forEach(m => add(m.k ? (m.k === 'm_cable' ? t('m_cable') + ' ' + t('prk.' + (P.d.sitio?.cable || 'cat6')) : t(m.k).replace(/\s*\(.*\)$/, '')) : m.d, m.qty, (m.u === 'ft' ? 'ft' : m.u === 'caja' ? t('pr_caja_u', { n: m.qty }) : ''), TRM_CLAVE[m.k], ''));
   (R.eqs || []).forEach(e => add(e.m, e.qty, '', null, t('trm_equipo')));
+  (R.det || []).filter(l => l.k !== 'mo').forEach(l => add(l.d || l.m, l.qty, '', null, l.m || ''));
   if (L.length === antes && !confirm(t('trm_nada_presu'))) return;
   if (await trmGuardar(id, L)) toast(t('trm_traidos', { n: L.length - antes }));
 }
@@ -6772,9 +6778,9 @@ function prNuevo(cliente, tipo){
   if (!tipo) return prElegirTipo(cliente);
   const sitios = { instalacion: { tipo: 'almacen', altura: 24, techo: 'abierto', dificultad: 'normal', horario: 'normal', cable: 'cat6', conduit: 0, racks: 1, area: '' },
     desmontaje: { tipo: 'almacen', altura: 24, techo: 'abierto', dificultad: 'normal', horario: 'normal' }, mudanza: { dificultad: 'normal', horario: 'normal' },
-    reparacion: { modalidad: 'sitio', urgencia: 'normal', dificultad: 'normal', horario: 'normal' }, web: { tipo_sitio: 'corporativo' }, software: { plataforma: 'web', incertidumbre: 'media' }, msp: { nivel: 'estandar' }, libre: {} };
+    reparacion: { modalidad: 'sitio', urgencia: 'normal', dificultad: 'normal', horario: 'normal' }, web: { tipo_sitio: 'corporativo' }, software: { plataforma: 'web', incertidumbre: 'media' }, msp: { nivel: 'estandar' }, libre: {}, detallado: {} };
   const q = tipo === 'web' ? { paginas: 5, idiomas: 2, revisiones: 2, f_contacto: true, f_seo: true, f_analytics: true, f_mapa: true, f_whatsapp: true } : tipo === 'reparacion' ? { diag: 1 } : tipo === 'msp' ? { sitios: 1 } : {};
-  PR = { id: null, cliente: cliente || (curCliente || ''), prospecto: false, titulo: '', estado: 'borrador', d: { tipo, sitio: sitios[tipo] || {}, q, equipos: [], mat_extra: [], modo: 'hora', modulos: [], partidas: [] }, tab: 'datos' };
+  PR = { id: null, cliente: cliente || (curCliente || ''), prospecto: false, titulo: '', estado: 'borrador', d: { tipo, sitio: sitios[tipo] || {}, q, equipos: [], mat_extra: [], modo: 'hora', modulos: [], partidas: [], lineas: tipo === 'detallado' ? [prDetNueva()] : [] }, tab: 'datos' };
   PR.prospecto = !!PR.cliente && !clienteObj(PR.cliente);
   PRES.open = true; PRES.edit = true; ACT.open = false; STK.open = false; TRB.open = false; mostrarVista(); renderPresupuestos(); window.scrollTo({ top: 0 });
   if (!presus.length && !PRC) cargarPresupuestos();
@@ -6804,7 +6810,7 @@ function renderPresuEditor(){
           <label><span>${t('cm_phone')}</span><input data-pk="d.telefono" value="${esc(d.telefono || '')}" oninput="prLeer()" type="tel"></label>
           <label style="grid-column:span 2"><span>${t('address')}</span><input data-pk="d.direccion" value="${esc(d.direccion || clienteObj(PR.cliente)?.direccion || '')}" oninput="prLeer()"></label>
         </div><div class="muted" id="prCliInfo"></div></div>
-        <div class="stats" style="margin:10px 0">${prTipo(d) === 'instalacion' ? tab('datos', '🏗') : `<span class="chip ${PR.tab === 'datos' ? 'on' : ''}" onclick="prTab('datos')">${prIc(prTipo(d))} ${t('ptt.' + prTipo(d))}</span>`}${prTipo(d) === 'instalacion' ? tab('equipos', '📦') : `<span class="chip ${PR.tab === 'equipos' ? 'on' : ''}" onclick="prTab('equipos')">📦 ${t('pr_tab.productos')}</span>`}${PR_CAMPO.includes(prTipo(d)) ? tab('plano', '📐') : ''}${tab('cliente', '📝')}</div>
+        <div class="stats" style="margin:10px 0">${prTipo(d) === 'instalacion' ? tab('datos', '🏗') : `<span class="chip ${PR.tab === 'datos' ? 'on' : ''}" onclick="prTab('datos')">${prIc(prTipo(d))} ${t('ptt.' + prTipo(d))}</span>`}${prTipo(d) === 'instalacion' ? tab('equipos', '📦') : prTipo(d) === 'detallado' ? '' : `<span class="chip ${PR.tab === 'equipos' ? 'on' : ''}" onclick="prTab('equipos')">📦 ${t('pr_tab.productos')}</span>`}${PR_CAMPO.includes(prTipo(d)) ? tab('plano', '📐') : ''}${tab('cliente', '📝')}</div>
         <div id="prTabBody"></div>
       </div>
       <aside class="pr-side" id="prSide"></aside>
@@ -6817,6 +6823,7 @@ function prCliInfo(){ const el = $('prCliInfo'); if (!el) return; const ex = cli
 function renderPrTab(){
   const b = $('prTabBody'), d = PR.d, s = d.sitio, C = prConf();
   if (PR.tab === 'plano' && !PR_CAMPO.includes(prTipo(d))) PR.tab = 'datos';
+  if (PR.tab === 'equipos' && prTipo(d) === 'detallado') PR.tab = 'datos';
   if (PR.tab === 'datos' && prTipo(d) !== 'instalacion') return renderPrDatosTipo(b);
   if (PR.tab === 'datos'){
     const sel = (k, ops, lbl) => `<select data-pk="s.${k}" onchange="prLeer()">${ops.map(o => `<option value="${o}" ${String(s[k] ?? '') === String(o) ? 'selected' : ''}>${esc(lbl(o))}</option>`).join('')}</select>`;
@@ -6939,6 +6946,10 @@ function prLeer(){
     if (PERM.admin) r.querySelector('.e-t').textContent = money(n0(o.qty) * n0(o.p)); return o; }).filter(o => o.m || o.p);
   if ($('prMatRows')) d.mat_extra = [...document.querySelectorAll('#prMatRows .pr-eq')].map(r => ({ d: r.querySelector('.x-d').value.trim(), qty: r.querySelector('.x-q').value, p: r.querySelector('.x-p').value })).filter(o => o.d);
   if ($('prModRows')) d.modulos = [...document.querySelectorAll('#prModRows .pr-mod')].map(r => ({ n: r.querySelector('.m-n').value.trim(), t: r.querySelector('.m-t').value })).filter(m => m.n);
+  if ($('prDetRows')){ const prev = Object.fromEntries(jArr(d.lineas).map(l => [l.id, l])), v = (r, c) => r.querySelector(c)?.value ?? '';
+    d.lineas = [...document.querySelectorAll('#prDetRows .pr-dl')].map(r => { const id = r.dataset.id, o = { ...(prev[id] || {}), id, sec: v(r, '.l-sec').trim(), k: v(r, '.l-k') || 'eq', d: v(r, '.l-d').trim(), m: v(r, '.l-m').trim(), qty: v(r, '.l-q'), n: v(r, '.l-n').trim() };
+      if (PERM.admin){ o.c = v(r, '.l-c'); o.mg = v(r, '.l-mg'); } return o; }); }
+  if ($('prDetCfg')) d.det = Object.fromEntries(['mg', 'mg_h', 'cont', 'tax'].map(k => [k, document.querySelector('#prDetCfg .dc-' + k).value]));
   if ($('prParRows')) d.partidas = [...document.querySelectorAll('#prParRows .pr-par')].map(r => ({ d: r.querySelector('.p-d').value.trim(), qty: r.querySelector('.p-q').value, p: r.querySelector('.p-p').value, h: r.querySelector('.p-h').checked })).filter(p => p.d);
   PR.prospecto = !!PR.cliente && !clienteObj(PR.cliente);
   PR._sucio = true; prCliInfo(); prFactores(); prResumen();
@@ -6990,6 +7001,7 @@ async function prRecalcServidor(){
 }
 function prResumen(){
   const el = $('prSide'); if (!el) return; const R = prCalcular(PR.d), C = prConf(), d = PR.d, tp = R.tipo, kM = PERM.admin ? 1 : (R.fm || 1);
+  if (tp === 'detallado') return prResumenDet(R);
   const fila = (k, v, cls = '') => `<div class="pr-r ${cls}"><span>${k}</span><b>${v}</b></div>`;
   const rec = jArr(R.rec), recMes = rec.filter(r => r[2] === 'mes').reduce((a, r) => a + r[1], 0), recAnio = rec.filter(r => r[2] === 'anio').reduce((a, r) => a + r[1], 0);
   const equipo = PR_CAMPO.includes(tp) && R.tablaP?.length;
@@ -7024,6 +7036,19 @@ function prResumen(){
   </div>`;
   PR._R = R;
 }
+function prResumenDet(R){
+  const fila = (k, v, cls = '') => `<div class="pr-r ${cls}"><span>${k}</span><b>${v}</b></div>`, A = R.A;
+  $('prSide').innerHTML = `<div class="panel pr-sum">${!PERM.admin ? prResumenOp() : !PRCP ? `<div class="u-note">⚠ ${t('pr_priv_falta')}</div>` : `<h4 class="cl-h4">💵 ${t('pr_precio')}</h4>
+    ${fila(t('pdt_r_venta'), money2(R.eqVenta))}${fila(t('pr_mano'), money2(R.mano))}${fila(t('pr_conting', { p: A.cont }), money2(R.conting))}${fila(t('pr_imp_c', { p: A.tax }), money2(R.impuesto))}
+    ${fila('<b>' + t('pr_total') + '</b>', money2(R.total$), 'big total')}
+    <div class="pr-gan">${fila(t('pdt_r_costo'), money2(R.costo))}${fila(t('pr_gan'), money2(R.ganancia) + ` <small class="muted">(${Math.round(R.ganancia / Math.max(1, R.total$ - R.impuesto) * 100)}%)</small>`)}</div>
+    ${PR.id ? prLiberarHTML() : ''}`}</div>`;
+  // venta de cada línea y el % que usa si no se escribe
+  document.querySelectorAll('#prDetRows .pr-dl').forEach(r => { const x = R.det.find(l => l.id === r.dataset.id), k = r.querySelector('.l-k')?.value || 'eq';
+    const tt = r.querySelector('.l-t'); if (tt) tt.textContent = x ? money2(x.venta) : '';
+    const mg = r.querySelector('.l-mg'); if (mg){ mg.placeholder = k === 'mo' ? '—' : String(k === 'hw' ? A.mg_h : A.mg); mg.disabled = k === 'mo'; } });
+  PR._R = R;
+}
 async function prGuardar(auto){
   if (!PR) return;
   if (!PR.cliente?.trim()){ if (!auto) { alert(t('pr_need_client')); document.querySelector('[data-pk="cliente"]')?.focus(); } return; }
@@ -7039,7 +7064,7 @@ async function prGuardar(auto){
   if (!PR.id){ PR.id = r.data.id; PR.numero = r.data.numero; }
   PR._sucio = false; const i = presus.findIndex(p => p.id === PR.id), obj = { ...presus[i], ...row, id: PR.id, numero: PR.numero, created_at: presus[i]?.created_at || new Date().toISOString() };
   if (PERM.admin){
-    const totales = { total: Math.round(R.total$), mano: Math.round(R.mano), mensual: Math.round(jArr(R.rec).filter(r => r[2] === 'mes').reduce((a, r) => a + r[1], 0)) };
+    const totales = { total: Math.round(R.total$ * 100) / 100, mano: Math.round(R.mano * 100) / 100, mensual: Math.round(jArr(R.rec).filter(r => r[2] === 'mes').reduce((a, r) => a + r[1], 0)) };
     const v = await db.from('presupuesto_priv').upsert({ presupuesto_id: PR.id, datos: priv, totales }); if (v.error){ $('prEstadoG') && ($('prEstadoG').textContent = '⚠'); return fail(v.error, t('save_fail')); }
     obj.priv = { presupuesto_id: PR.id, datos: priv, totales };
     if (PR.total_liberado != null){ const lib = { total_liberado: totales.total, mensual_liberado: totales.mensual }, l = await db.from('presupuestos').update(lib).eq('id', PR.id); if (!l.error){ Object.assign(PR, lib); Object.assign(obj, lib); } }
@@ -7140,7 +7165,7 @@ async function prPdf(){
   if (!puede('admin') || !prPrivOK()) return;
   { const R0 = prCalcular(PR.d), d0 = PR.d;   // una línea en $0 casi siempre es un precio que falta
     const ceros = [...R0.eqs.filter(e => !n0(e.p)).map(e => e.m), ...jArr(d0.mat_extra).filter(m => m.d && n0(m.qty) && !n0(m.p)).map(m => m.d),
-      ...(prTipo(d0) === 'libre' ? jArr(d0.partidas).filter(p => p.d && n0(p.qty) && !p.h && !n0(p.p)).map(p => p.d) : [])];
+      ...(prTipo(d0) === 'libre' ? jArr(d0.partidas).filter(p => p.d && n0(p.qty) && !p.h && !n0(p.p)).map(p => p.d) : []), ...(R0.det || []).filter(l => !l.c).map(l => l.d || l.m)];
     if (ceros.length && !confirm(t('pdf_cero', { n: ceros.length, l: ceros.slice(0, 6).join(', ') + (ceros.length > 6 ? '…' : '') }))) return; }
   const R = prCalcular(PR.d), d = PR.d, C = prConf(), fecha = new Date(), tp = R.tipo, E = prEmisor(d, C);
   const fm = R.fm || 1, M = v => money(v * fm);   // el margen va repartido dentro de cada línea
@@ -7176,7 +7201,10 @@ async function prPdf(){
   // ---- Resumen
   const rec = jArr(R.rec), recMes = rec.filter(r => r[2] === 'mes').reduce((a, r) => a + r[1], 0), recAnio = rec.filter(r => r[2] === 'anio').reduce((a, r) => a + r[1], 0);
   const sr = (k, v, cls = '') => `<tr class="${cls}"><td>${k}</td><td class="n">${v}</td></tr>`;
-  const resumen = `<table class="sum">${R.mano ? sr(t(tp === 'msp' ? 'pms_onb' : 'pr_mano'), MC(R.mano)) : ''}${R.matVenta ? sr(t('pr_mat'), MC(R.matVenta)) : ''}${R.eqVenta ? sr(t(tp === 'instalacion' ? 'pr_equipos' : 'pr_productos'), M(R.eqVenta)) : ''}
+  const detHtml = tp === 'detallado' ? (() => { const gr = []; R.det.forEach(l => { const k = (l.sec || '').trim() || t('pdt_k.' + (l.k || 'eq')); let x = gr.find(y => y.k === k); if (!x) gr.push(x = { k, l: [] }); x.l.push(l); });
+    return gr.map(x => tabla(esc(x.k), x.l.map(l => fila(esc(l.d || l.m), l.d && l.m ? esc(l.m) : '', nf(l.qty), money2(l.pu), money2(l.venta))).join(''))).join(''); })() : '';
+  const resumen = tp === 'detallado' ? `<table class="sum">${sr(t('pdt_r_venta'), money2(R.eqVenta))}${sr(t('pr_mano'), money2(R.mano))}${R.conting ? sr(t('pr_conting', { p: R.A.cont }), money2(R.conting)) : ''}${sr(t('pdf_subtotal'), money2(R.total$ - R.impuesto), 'st')}${R.impuesto ? sr(t('pr_imp_c', { p: R.A.tax }), money2(R.impuesto)) : ''}
+</table><div class="totbox"><span>${t('pr_total')}</span><b>${money2(R.total$)}</b></div>` : `<table class="sum">${R.mano ? sr(t(tp === 'msp' ? 'pms_onb' : 'pr_mano'), MC(R.mano)) : ''}${R.matVenta ? sr(t('pr_mat'), MC(R.matVenta)) : ''}${R.eqVenta ? sr(t(tp === 'instalacion' ? 'pr_equipos' : 'pr_productos'), M(R.eqVenta)) : ''}
     ${R.cargosT ? sr(t('pr_cargos'), M(R.cargosT)) : ''}${sr(t('pdf_subtotal'), money(R.total$ - R.impuesto), 'st')}${R.impuesto ? sr(t('pr_imp_c', { p: C.impuesto }), money(R.impuesto)) : ''}
 </table><div class="totbox"><span>${t(rec.length ? 'pr_total_unico' : 'pr_total')}</span><b>${money(R.total$)}</b></div>
     ${rec.length ? `<table class="sum rec"><tr><td colspan="2" class="rh">${t('pr_rec')}</td></tr>${rec.map(([k, v, u]) => sr(esc(k), money(v) + '/' + t(u === 'anio' ? 'pr_anio' : 'pr_mes'))).join('')}</table><div class="totbox rec2"><span>${t('pr_mensual')}</span><b>${money(recMes)}/${t('pr_mes')}</b></div>` : ''}`;
@@ -7290,6 +7318,7 @@ async function prPdf(){
     ${d.alcance ? `<section class="blk"><h2>${t('pr_alcance')}</h2><div class="txt">${esc(d.alcance)}</div></section>` : ''}
     ${tp === 'software' && jArr(d.modulos).length ? `<section class="blk"><h2>${t('psw_modulos')}</h2><div class="txt">${jArr(d.modulos).map(m => '• ' + esc(m.n)).join('\n')}</div></section>` : ''}
     ${tiempo}
+    ${detHtml}
     ${tabla(t(tp === 'msp' ? 'pms_onb' : 'pdf_trabajo'), trabajo)}
     ${tabla(t('pdf_cargos'), cargosHtml)}
     ${tabla(t(tp === 'instalacion' ? 'pr_equipos' : 'pr_productos'), equipos)}
@@ -7447,7 +7476,7 @@ const PR_TT = {
   msp: { salario: 0, tarifa: 0, nivel: { basico: 0, estandar: 0, premium: 0 }, servidor: { basico: 0, estandar: 0, premium: 0 }, red: 0, impresora: 0, sitio: 0, backup_tb: 0, m365: 0,
     onb_u: .5, onb_pc: .5, onb_s: 3, onb_base: 4 },
   libre: { salario: 0, tarifa: 0 } };
-const PR_TRABAJOS = [['instalacion', '🏗'], ['desmontaje', '📦'], ['mudanza', '🚚'], ['reparacion', '🔧'], ['web', '🌐'], ['software', '💻'], ['msp', '🛡'], ['libre', '✏️']];
+const PR_TRABAJOS = [['instalacion', '🏗'], ['desmontaje', '📦'], ['mudanza', '🚚'], ['reparacion', '🔧'], ['web', '🌐'], ['software', '💻'], ['msp', '🛡'], ['libre', '✏️'], ['detallado', '📋']];
 const PR_CAMPO = ['instalacion', 'desmontaje', 'mudanza'];   // trabajos en sitio (con plano, altura, cuadrilla)
 const prTipo = d => d?.tipo || 'instalacion';
 const prIc = tp => (PR_TRABAJOS.find(x => x[0] === tp) || ['', '📄'])[1];
@@ -7478,8 +7507,25 @@ const prCrew = (total, minP, d, C, maxDias = 10) => { const hd = n0(C.horas_dia)
   let pers = n0(d.personas); if (!pers){ pers = minP; while (pers < 6 && dc(pers) > maxDias) pers++; }
   return { pers, dias: dc(pers), semanas: dc(pers) / 5, tablaP: [1, 2, 3, 4, 5, 6].filter(p => p >= minP).map(p => ({ p, dias: dc(p) })) }; };
 
+// 📋 Detallado: líneas a mano como una hoja de cálculo. Costo + % de ganancia; la mano de obra va a precio fijo (sin ganancia).
+// Los % de este presupuesto (d.det) son privados; si están vacíos se usan los de ⚙ Precios y tiempos.
+const prDetCfg = (d, C) => { const a = jObj(d.det), v = (k, def) => a[k] === '' || a[k] == null ? def : n0(a[k]);
+  return { mg: v('mg', n0(C.margen_eq)), mg_h: v('mg_h', n0(C.margen_eq)), cont: v('cont', n0(C.contingencia)), tax: v('tax', n0(C.impuesto)) }; };
+const prR2 = v => Math.round(v * 100) / 100;
+function prCalcDet(d, C){
+  const A = prDetCfg(d, C);
+  const det = jArr(d.lineas).filter(l => (l.d || l.m) && n0(l.qty)).map(l => { const qty = n0(l.qty), c = n0(l.c), mo = l.k === 'mo';
+    const pct = mo ? 0 : l.mg === '' || l.mg == null ? (l.k === 'hw' ? A.mg_h : A.mg) : n0(l.mg), pu = mo ? c : prR2(c * (1 + pct / 100));
+    return { ...l, qty, c, pct, pu, costo: qty * c, venta: prR2(qty * pu) }; });
+  const suma = f => prR2(det.reduce((a, l) => a + f(l), 0));
+  const venta = suma(l => l.k === 'mo' ? 0 : l.venta), mano = suma(l => l.k === 'mo' ? l.venta : 0), costo = suma(l => l.costo);
+  const conting = prR2((venta + mano) * A.cont / 100), impuesto = prR2(venta * A.tax / 100), total$ = prR2(venta + mano + conting + impuesto);
+  return { tipo: 'detallado', det, A, s: {}, q: {}, hl: [], base: 0, total: 0, pers: 1, dias: 0, semanas: 0, tablaP: [], minP: 1, ap: d.aprendido || { f: 1, n: 0 }, tarifa: 0, tarifaBase: 0,
+    mano, eqs: [], eqCosto: 0, eqVenta: venta, mats: [], matSub: 0, matMisc: 0, matCosto: 0, matVenta: 0, cargos: [], cargosT: 0, conting, impuesto, total$, costo, ganancia: prR2(total$ - impuesto - costo), fm: 1, margen$: 0, rec: [] };
+}
 function prCalcular(d, C = prConf()){
   d = prConPrecios(d, C); const tp = prTipo(d);
+  if (tp === 'detallado') return prCalcDet(d, C);
   if (tp === 'instalacion'){ const R = prCalcInst(d, n0(d.tarifa) ? { ...C, tarifa: n0(d.tarifa) } : C);
     R.tipo = tp; R.hl = [[t('pr_h_cable', { n: R.runs, f: R.corrida }), R.h.cable, 'cable'], [t('pr_h_mont'), R.h.montaje, 'montaje'], [t('pr_h_eq'), R.h.equipos, 'equipos'], [t('pr_h_survey'), R.h.survey, 'survey'], [t('pr_extra_h'), R.h.extra, 'extra'], [t('pr_h_pm', { p: C.t.pm }), R.h.pm, 'pm']].filter(x => x[1]);
     R.cargos = R.renta ? [[t('pr_renta_l', { l: t('prl.' + R.lift) }), R.renta]] : []; R.cargosT = R.renta; R.campo = true; return R; }
@@ -7604,11 +7650,36 @@ function renderPrDatosTipo(b){
         <div class="pr-chks" style="margin-top:8px">${chk('onboarding', t('pms_onb_c'), true)}</div></div>`;
     return;
   }
+  if (tp === 'detallado'){
+    const L = jArr(d.lineas).length ? jArr(d.lineas) : [prDetNueva()], dc = jObj(d.det);
+    const secs = [...new Set(L.map(l => (l.sec || '').trim()).filter(Boolean))];
+    const pc = (k, lbl, ph) => `<label><span>${lbl}</span><input type="number" min="0" step="any" class="dc-${k}" value="${esc(dc[k] ?? '')}" placeholder="${esc(ph)}" oninput="prLeer()"></label>`;
+    b.innerHTML = `${PERM.admin ? `<div class="panel" id="prDetCfg"><h4 class="cl-h4">📋 ${t('pdt_cfg')}</h4><div class="mdm-grid">${pc('mg', t('pdt_mg'), n0(C.margen_eq))}${pc('mg_h', t('pdt_mg_h'), n0(C.margen_eq))}${pc('cont', t('pdt_cont'), n0(C.contingencia))}${pc('tax', t('pdt_tax'), n0(C.impuesto))}</div>
+        <div class="pr-hint">💡 ${t('pdt_cfg_h')}</div></div>` : ''}
+      <div class="panel"><h4 class="cl-h4">🧾 ${t('pdt_lineas')}</h4><div class="pr-hint" style="margin-bottom:8px">${t(PERM.admin ? 'pdt_h' : 'pdt_h_op')}</div>
+        <datalist id="prDetSecs">${secs.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        <div class="table-wrap pr-det-wrap"><table class="net-tbl pr-det"><thead><tr><th>${t('pdt_sec')}</th><th>${t('pdt_k')}</th><th>${t('pr_item')}</th><th>${t('pdt_modelo')}</th><th>${t('pr_cant')}</th>
+          ${PERM.admin ? `<th>${t('pdt_costo')}</th><th>${t('pdt_pct')}</th><th>${t('pdt_venta')}</th>` : ''}<th>${t('pdt_nota')}</th><th></th></tr></thead>
+          <tbody id="prDetRows">${L.map(prDetFila).join('')}</tbody></table></div>
+        <button class="sm" style="margin-top:8px" onclick="prDetAdd()">＋ ${t('pdt_add')}</button></div>`;
+    return;
+  }
   // libre
   const pars = jArr(d.partidas).length ? jArr(d.partidas) : [{ d: '', qty: 1, p: '', h: true }];
   b.innerHTML = `<div class="panel"><h4 class="cl-h4">✏️ ${t('ptt.libre')}</h4><div class="pr-hint" style="margin-bottom:8px">${PERM.admin ? t('pl_libre_h', { t: money(T.tarifa) }) : t('pl_libre_h_op')}</div>
     <div id="prParRows">${pars.map(p => prParFila(p)).join('')}</div><button class="sm" onclick="$('prParRows').insertAdjacentHTML('beforeend',prParFila({qty:1}));prLeer()">＋ ${t('pl_libre_add')}</button></div>`;
 }
+const prDetNueva = () => ({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), k: 'eq', qty: 1 });
+const prDetFila = l => `<tr class="pr-dl" data-id="${esc(l.id || prDetNueva().id)}">
+  <td><input class="l-sec" list="prDetSecs" value="${esc(l.sec || '')}" oninput="prLeer()"></td>
+  <td><select class="l-k" onchange="prLeer()">${['eq', 'hw', 'mo'].map(k => `<option value="${k}" ${(l.k || 'eq') === k ? 'selected' : ''}>${esc(t('pdt_k.' + k))}</option>`).join('')}</select></td>
+  <td><input class="l-d" value="${esc(l.d || '')}" oninput="prLeer()"></td><td><input class="l-m" value="${esc(l.m || '')}" oninput="prLeer()"></td>
+  <td><input class="l-q" type="number" min="0" step="any" value="${esc(l.qty ?? 1)}" oninput="prLeer()"></td>
+  ${PERM.admin ? `<td><input class="l-c" type="number" min="0" step="any" value="${esc(l.c ?? '')}" placeholder="$" oninput="prLeer()"></td><td><input class="l-mg" type="number" min="0" step="any" value="${esc(l.mg ?? '')}" oninput="prLeer()"></td><td class="mono l-t"></td>` : ''}
+  <td><input class="l-n" value="${esc(l.n || '')}" oninput="prLeer()"></td><td><button type="button" class="sm" onclick="this.closest('tr').remove();prLeer()" title="${esc(t('pdt_del'))}">✕</button></td></tr>`;
+function prDetAdd(){ const tb = $('prDetRows'); if (!tb) return; const u = [...tb.querySelectorAll('.pr-dl')].pop(), n = prDetNueva();
+  if (u){ n.sec = u.querySelector('.l-sec').value; n.k = u.querySelector('.l-k').value; }
+  tb.insertAdjacentHTML('beforeend', prDetFila(n)); prLeer(); tb.querySelector('.pr-dl:last-child .l-d')?.focus(); }
 const prModFila = m => `<div class="pr-eq pr-mod"><input class="m-n" value="${esc(m.n || '')}" placeholder="${esc(t('psw_mod_ph'))}" oninput="prLeer()"><select class="m-t" onchange="prLeer()">${['S', 'M', 'L', 'XL'].map(x => `<option ${x === (m.t || 'M') ? 'selected' : ''}>${x}</option>`).join('')}</select><span></span><span></span><button class="sm danger" onclick="this.parentElement.remove();prLeer()">✕</button></div>`;
 const prParFila = p => `<div class="pr-eq pr-par"><input class="p-d" value="${esc(p.d || '')}" placeholder="${esc(t('pr_mat_d'))}" oninput="prLeer()"><input class="p-q" type="number" min="0" step="any" value="${esc(p.qty ?? 1)}" oninput="prLeer()">
   <input class="p-p" type="number" min="0" step="any" value="${esc(p.p ?? '')}" placeholder="${p.h ? esc(prTarifa(PR.d, prConf(), 'libre')) : '$'}" oninput="prLeer()"><label class="mdm-chk" title="${esc(t('pl_libre_hh'))}"><input type="checkbox" class="p-h" ${p.h ? 'checked' : ''} onchange="if(this.checked&&!this.closest('.pr-par').querySelector('.p-p').value)this.closest('.pr-par').querySelector('.p-p').value=prTT(prConf(),'libre').tarifa;prLeer()"> h</label><button class="sm danger" onclick="this.parentElement.remove();prLeer()">✕</button></div>`;

@@ -494,7 +494,14 @@ body.p-noexport [onclick="exportActCSV()"],body.p-noexport #migrarBtn{display:no
 .u-online i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .u-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .emp-logo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.emp-prev{width:220px;height:96px;display:grid;place-items:center;background:#fff;border:1px dashed var(--line-strong);border-radius:10px;padding:10px;color:#6b7280;font-size:12px;text-align:center}.emp-prev img{max-width:100%;max-height:100%;object-fit:contain}
-.pr-det-wrap{max-width:100%;overflow-x:auto}.pr-det{min-width:1300px}.pr-det .l-sec{min-width:120px}.pr-det .l-k{min-width:150px}.pr-det td{padding:3px 4px;vertical-align:middle}.pr-det input,.pr-det select{width:100%;min-width:0;padding:6px 7px}.pr-det .l-d{min-width:230px}.pr-det .l-m,.pr-det .l-n{min-width:130px}.pr-det .l-q,.pr-det .l-mg{max-width:70px}.pr-det .l-c{max-width:95px}.pr-det .l-t{white-space:nowrap;text-align:right}
+.pr-dt-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pr-dt-tabs .chip b{font-weight:600;color:var(--text)}.pr-dt-tabs .chip.on b{color:inherit}
+.pr-dl,.pr-dl-h{display:grid;grid-template-columns:minmax(0,1fr) 62px 88px 58px 96px 30px;gap:4px 6px;align-items:center}
+.pr-det-op .pr-dl,.pr-det-op .pr-dl-h{grid-template-columns:minmax(0,1fr) 62px 30px}
+.pr-dl{padding:8px 0;border-bottom:1px solid var(--line)}.pr-dl-h{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.pr-dl input,.pr-dl select{width:100%;min-width:0;padding:6px 7px}.pr-dl .l-t{white-space:nowrap;text-align:right}.pr-dl-h .r{text-align:right}
+.pr-dl-2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.4fr);gap:6px}.pr-dl-2 input,.pr-dl-2 select{font-size:12px;padding:4px 7px}
+.pr-dt-vacio{padding:14px 0;color:var(--muted);font-size:13px}
+@media (max-width:760px){.pr-dl{grid-template-columns:repeat(4,minmax(0,1fr)) 30px}.pr-det-op .pr-dl{grid-template-columns:minmax(0,1fr) 30px}.pr-dl .l-d{grid-column:1/-1}.pr-dl-h{display:none}.pr-dl-2{grid-template-columns:1fr 1fr}}
 .emisor{display:flex;gap:6px;align-items:center}.emisor select{flex:1;min-width:0}
 .btn-file{display:inline-flex;align-items:center;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-right:6px}.btn-file input{position:absolute;opacity:0;width:1px;height:1px}.btn-file:focus-within{outline:2px solid var(--c1);outline-offset:2px}
 .u-ajustes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1205,7 +1212,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.17.0</p>
+    <p class="sub">Network Asset Manager · v9.17.1</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1221,7 +1228,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.17.0</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.17.1</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -2789,7 +2796,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.es, {
   pr_trabajo_t:'Tipo de trabajo', 'pr_tab.productos':'Productos y piezas', pr_productos:'Productos / piezas / licencias', pr_mat_s2:'(materiales u otros cargos · margen {p}%)',
   'ptt.instalacion':'Instalación (cableado, cámaras, WiFi)', 'ptt.desmontaje':'Desmontaje / desocupar WH u oficina', 'ptt.mudanza':'Mudanza / reubicación de oficina',
-  'ptt.reparacion':'Reparación (PC, laptop, impresora, servidor)', 'ptt.web':'Diseño web', 'ptt.software':'Desarrollo de software / app', 'ptt.msp':'Soporte mensual (servicios administrados)', 'ptt.detallado':'Detallado (como Excel)', 'ptd.detallado':'Cada línea a mano: costo, % de ganancia, mano de obra a precio fijo, contingencia e impuesto. Igual que una hoja de cálculo.', 'pr_alcance_ph.detallado':'Qué incluye el trabajo…', 'pr_excl_def.detallado':'Trabajos no descritos en el alcance.', pdt_cfg:'Porcentajes de este presupuesto', pdt_mg:'% ganancia equipos y materiales', pdt_mg_h:'% ganancia herraje de puerta', pdt_cont:'% contingencia', pdt_tax:'% impuesto (sales tax)', pdt_cfg_h:'Vacío = el de ⚙ Precios y tiempos. La contingencia va sobre todo (venta + mano de obra) y el impuesto solo sobre equipos y materiales.', pdt_lineas:'Líneas del presupuesto', pdt_h:'Todo se puede cambiar. El % de cada línea es opcional: vacío usa el % general (o el de herraje). La mano de obra va a precio fijo, sin ganancia. Las notas son internas: no salen en el PDF.', pdt_h_op:'Puedes cambiar las líneas y cantidades; los precios los pone el administrador.', pdt_sec:'Sección', pdt_k:'Tipo', 'pdt_k.eq':'Equipo / material', 'pdt_k.hw':'Herraje de puerta', 'pdt_k.mo':'Mano de obra', pdt_modelo:'Modelo / SKU', pdt_costo:'Costo unit.', pdt_pct:'% gan.', pdt_venta:'Venta', pdt_nota:'Nota interna', pdt_add:'Agregar línea', pdt_r_venta:'Equipos y materiales', pdt_r_costo:'Tu costo', pdt_del:'Quitar línea', 'ptt.libre':'Presupuesto libre',
+  'ptt.reparacion':'Reparación (PC, laptop, impresora, servidor)', 'ptt.web':'Diseño web', 'ptt.software':'Desarrollo de software / app', 'ptt.msp':'Soporte mensual (servicios administrados)', 'ptt.detallado':'Detallado (como Excel)', 'ptd.detallado':'Cada línea a mano: costo, % de ganancia, mano de obra a precio fijo, contingencia e impuesto. Igual que una hoja de cálculo.', 'pr_alcance_ph.detallado':'Qué incluye el trabajo…', 'pr_excl_def.detallado':'Trabajos no descritos en el alcance.', pdt_cfg:'Porcentajes de este presupuesto', pdt_mg:'% ganancia equipos y materiales', pdt_mg_h:'% ganancia herraje de puerta', pdt_cont:'% contingencia', pdt_tax:'% impuesto (sales tax)', pdt_cfg_h:'Vacío = el de ⚙ Precios y tiempos. La contingencia va sobre todo (venta + mano de obra) y el impuesto solo sobre equipos y materiales.', pdt_lineas:'Líneas del presupuesto', pdt_h:'Todo se puede cambiar. El % de cada línea es opcional: vacío usa el % general (o el de herraje). La mano de obra va a precio fijo, sin ganancia. Las notas son internas: no salen en el PDF.', pdt_h_op:'Puedes cambiar las líneas y cantidades; los precios los pone el administrador.', pdt_sec:'Sección', pdt_k:'Tipo', 'pdt_k.eq':'Equipo / producto', 'pdt_k.mat':'Material', pdt_tab_prod:'Productos y piezas', pdt_tab_mat:'Materiales', pdt_tab_mo:'Mano de obra', pdt_vacio:'No hay líneas en esta pestaña. Usa ＋ para agregar una.', 'pdt_k.hw':'Herraje de puerta', 'pdt_k.mo':'Mano de obra', pdt_modelo:'Modelo / SKU', pdt_costo:'Costo unit.', pdt_pct:'% gan.', pdt_venta:'Venta', pdt_nota:'Nota interna', pdt_add:'Agregar línea', pdt_r_venta:'Equipos y materiales', pdt_r_costo:'Tu costo', pdt_del:'Quitar línea', 'ptt.libre':'Presupuesto libre',
   'ptd.instalacion':'Puntos de red, AP, cámaras, racks. Altura, techo, lift, materiales y plano.', 'ptd.desmontaje':'Retirar cableado, AP, cámaras y racks, empacar, reciclar y destruir discos.',
   'ptd.mudanza':'Desconectar, empacar, transportar e instalar PCs, impresoras, servidores y red.', 'ptd.reparacion':'Diagnóstico, virus, Windows, SSD, pantallas, impresoras, servidores. En sitio, taller o remoto.',
   'ptd.web':'Páginas, idiomas, tienda, formularios, SEO, hosting, dominio y mantenimiento mensual.', 'ptd.software':'Módulos por tamaño, plataforma, integraciones, QA, gestión, contingencia y soporte anual.',
@@ -2855,7 +2862,7 @@ Object.assign(I18N.es, {
 Object.assign(I18N.en, {
   pr_trabajo_t:'Type of job', 'pr_tab.productos':'Products and parts', pr_productos:'Products / parts / licenses', pr_mat_s2:'(materials or other charges · margin {p}%)',
   'ptt.instalacion':'Installation (cabling, cameras, WiFi)', 'ptt.desmontaje':'Decommission / vacate warehouse or office', 'ptt.mudanza':'Office move / IT relocation',
-  'ptt.reparacion':'Repair (PC, laptop, printer, server)', 'ptt.web':'Web design', 'ptt.software':'Software / app development', 'ptt.msp':'Monthly support (managed services)', 'ptt.detallado':'Itemized (like Excel)', 'ptd.detallado':'Every line by hand: cost, profit %, labor at a fixed price, contingency and tax. Just like a spreadsheet.', 'pr_alcance_ph.detallado':'What the job includes…', 'pr_excl_def.detallado':'Work not described in the scope.', pdt_cfg:'Percentages for this quote', pdt_mg:'Profit % equipment and materials', pdt_mg_h:'Profit % door hardware', pdt_cont:'Contingency %', pdt_tax:'Sales tax %', pdt_cfg_h:'Empty = the one in ⚙ Prices and times. Contingency applies to everything (sale + labor) and tax only to equipment and materials.', pdt_lineas:'Quote lines', pdt_h:'Everything can be changed. Each line’s % is optional: empty uses the general % (or the hardware one). Labor is a fixed price, with no profit. Notes are internal: they are not printed on the PDF.', pdt_h_op:'You can change lines and quantities; prices are set by the administrator.', pdt_sec:'Section', pdt_k:'Type', 'pdt_k.eq':'Equipment / material', 'pdt_k.hw':'Door hardware', 'pdt_k.mo':'Labor', pdt_modelo:'Model / SKU', pdt_costo:'Unit cost', pdt_pct:'Profit %', pdt_venta:'Sale', pdt_nota:'Internal note', pdt_add:'Add line', pdt_r_venta:'Equipment and materials', pdt_r_costo:'Your cost', pdt_del:'Remove line', 'ptt.libre':'Free-form quote',
+  'ptt.reparacion':'Repair (PC, laptop, printer, server)', 'ptt.web':'Web design', 'ptt.software':'Software / app development', 'ptt.msp':'Monthly support (managed services)', 'ptt.detallado':'Itemized (like Excel)', 'ptd.detallado':'Every line by hand: cost, profit %, labor at a fixed price, contingency and tax. Just like a spreadsheet.', 'pr_alcance_ph.detallado':'What the job includes…', 'pr_excl_def.detallado':'Work not described in the scope.', pdt_cfg:'Percentages for this quote', pdt_mg:'Profit % equipment and materials', pdt_mg_h:'Profit % door hardware', pdt_cont:'Contingency %', pdt_tax:'Sales tax %', pdt_cfg_h:'Empty = the one in ⚙ Prices and times. Contingency applies to everything (sale + labor) and tax only to equipment and materials.', pdt_lineas:'Quote lines', pdt_h:'Everything can be changed. Each line’s % is optional: empty uses the general % (or the hardware one). Labor is a fixed price, with no profit. Notes are internal: they are not printed on the PDF.', pdt_h_op:'You can change lines and quantities; prices are set by the administrator.', pdt_sec:'Section', pdt_k:'Type', 'pdt_k.eq':'Equipment / product', 'pdt_k.mat':'Material', pdt_tab_prod:'Products & parts', pdt_tab_mat:'Materials', pdt_tab_mo:'Labor', pdt_vacio:'No lines in this tab. Use ＋ to add one.', 'pdt_k.hw':'Door hardware', 'pdt_k.mo':'Labor', pdt_modelo:'Model / SKU', pdt_costo:'Unit cost', pdt_pct:'Profit %', pdt_venta:'Sale', pdt_nota:'Internal note', pdt_add:'Add line', pdt_r_venta:'Equipment and materials', pdt_r_costo:'Your cost', pdt_del:'Remove line', 'ptt.libre':'Free-form quote',
   'ptd.instalacion':'Network drops, APs, cameras, racks. Height, ceiling, lift, materials and plan.', 'ptd.desmontaje':'Remove cabling, APs, cameras and racks, pack, recycle and destroy drives.',
   'ptd.mudanza':'Disconnect, pack, move and install PCs, printers, servers and network.', 'ptd.reparacion':'Diagnostics, viruses, Windows, SSD, screens, printers, servers. On-site, shop or remote.',
   'ptd.web':'Pages, languages, store, forms, SEO, hosting, domain and monthly maintenance.', 'ptd.software':'Modules by size, platform, integrations, QA, management, contingency and yearly support.',
@@ -7047,6 +7054,9 @@ function prResumenDet(R){
   document.querySelectorAll('#prDetRows .pr-dl').forEach(r => { const x = R.det.find(l => l.id === r.dataset.id), k = r.querySelector('.l-k')?.value || 'eq';
     const tt = r.querySelector('.l-t'); if (tt) tt.textContent = x ? money2(x.venta) : '';
     const mg = r.querySelector('.l-mg'); if (mg){ mg.placeholder = k === 'mo' ? '—' : String(k === 'hw' ? A.mg_h : A.mg); mg.disabled = k === 'mo'; } });
+  document.querySelectorAll('.pr-dt-tabs .chip').forEach(c => { const g = c.dataset.g, ls = [...document.querySelectorAll('#prDetRows .pr-dl')].filter(r => r.dataset.g === g), b = c.querySelector('.dt-n');
+    const s = ls.reduce((a, r) => a + n0(R.det.find(l => l.id === r.dataset.id)?.venta), 0); if (b) b.textContent = ls.length + (PERM.admin && s ? ' · ' + money2(s) : ''); });
+  if ($('prDetRows')) prDetTab();
   PR._R = R;
 }
 async function prGuardar(auto){
@@ -7651,16 +7661,16 @@ function renderPrDatosTipo(b){
     return;
   }
   if (tp === 'detallado'){
-    const L = jArr(d.lineas).length ? jArr(d.lineas) : [prDetNueva()], dc = jObj(d.det);
+    const L = (jArr(d.lineas).length ? jArr(d.lineas) : [prDetNueva()]).map(prDetNorm), dc = jObj(d.det); PR.detTab = PR.detTab || 'prod';
     const secs = [...new Set(L.map(l => (l.sec || '').trim()).filter(Boolean))];
     const pc = (k, lbl, ph) => `<label><span>${lbl}</span><input type="number" min="0" step="any" class="dc-${k}" value="${esc(dc[k] ?? '')}" placeholder="${esc(ph)}" oninput="prLeer()"></label>`;
     b.innerHTML = `${PERM.admin ? `<div class="panel" id="prDetCfg"><h4 class="cl-h4">📋 ${t('pdt_cfg')}</h4><div class="mdm-grid">${pc('mg', t('pdt_mg'), n0(C.margen_eq))}${pc('mg_h', t('pdt_mg_h'), n0(C.margen_eq))}${pc('cont', t('pdt_cont'), n0(C.contingencia))}${pc('tax', t('pdt_tax'), n0(C.impuesto))}</div>
         <div class="pr-hint">💡 ${t('pdt_cfg_h')}</div></div>` : ''}
       <div class="panel"><h4 class="cl-h4">🧾 ${t('pdt_lineas')}</h4><div class="pr-hint" style="margin-bottom:8px">${t(PERM.admin ? 'pdt_h' : 'pdt_h_op')}</div>
         <datalist id="prDetSecs">${secs.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-        <div class="table-wrap pr-det-wrap"><table class="net-tbl pr-det"><thead><tr><th>${t('pdt_sec')}</th><th>${t('pdt_k')}</th><th>${t('pr_item')}</th><th>${t('pdt_modelo')}</th><th>${t('pr_cant')}</th>
-          ${PERM.admin ? `<th>${t('pdt_costo')}</th><th>${t('pdt_pct')}</th><th>${t('pdt_venta')}</th>` : ''}<th>${t('pdt_nota')}</th><th></th></tr></thead>
-          <tbody id="prDetRows">${L.map(prDetFila).join('')}</tbody></table></div>
+        <div class="pr-dt-tabs">${PR_DET_TABS.map(([g, ic]) => `<span class="chip ${PR.detTab === g ? 'on' : ''}" data-g="${g}" onclick="prDetTab('${g}')">${ic} ${t('pdt_tab_' + g)} <b class="dt-n"></b></span>`).join('')}</div>
+        <div class="pr-det ${PERM.admin ? '' : 'pr-det-op'}"><div class="pr-dl-h"><span>${t('pr_item')}</span><span>${t('pr_cant')}</span>${PERM.admin ? `<span>${t('pdt_costo')}</span><span>${t('pdt_pct')}</span><span class="r">${t('pdt_venta')}</span>` : ''}<span></span></div>
+          <div id="prDetRows">${L.map(prDetFila).join('')}</div><div class="pr-dt-vacio hidden" id="prDetVacio">${t('pdt_vacio')}</div></div>
         <button class="sm" style="margin-top:8px" onclick="prDetAdd()">＋ ${t('pdt_add')}</button></div>`;
     return;
   }
@@ -7670,16 +7680,29 @@ function renderPrDatosTipo(b){
     <div id="prParRows">${pars.map(p => prParFila(p)).join('')}</div><button class="sm" onclick="$('prParRows').insertAdjacentHTML('beforeend',prParFila({qty:1}));prLeer()">＋ ${t('pl_libre_add')}</button></div>`;
 }
 const prDetNueva = () => ({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), k: 'eq', qty: 1 });
-const prDetFila = l => `<tr class="pr-dl" data-id="${esc(l.id || prDetNueva().id)}">
-  <td><input class="l-sec" list="prDetSecs" value="${esc(l.sec || '')}" oninput="prLeer()"></td>
-  <td><select class="l-k" onchange="prLeer()">${['eq', 'hw', 'mo'].map(k => `<option value="${k}" ${(l.k || 'eq') === k ? 'selected' : ''}>${esc(t('pdt_k.' + k))}</option>`).join('')}</select></td>
-  <td><input class="l-d" value="${esc(l.d || '')}" oninput="prLeer()"></td><td><input class="l-m" value="${esc(l.m || '')}" oninput="prLeer()"></td>
-  <td><input class="l-q" type="number" min="0" step="any" value="${esc(l.qty ?? 1)}" oninput="prLeer()"></td>
-  ${PERM.admin ? `<td><input class="l-c" type="number" min="0" step="any" value="${esc(l.c ?? '')}" placeholder="$" oninput="prLeer()"></td><td><input class="l-mg" type="number" min="0" step="any" value="${esc(l.mg ?? '')}" oninput="prLeer()"></td><td class="mono l-t"></td>` : ''}
-  <td><input class="l-n" value="${esc(l.n || '')}" oninput="prLeer()"></td><td><button type="button" class="sm" onclick="this.closest('tr').remove();prLeer()" title="${esc(t('pdt_del'))}">✕</button></td></tr>`;
+// Pestañas del Detallado: cada línea va a una según su tipo
+const PR_DET_TABS = [['prod', '📦'], ['mat', '🧰'], ['mo', '🛠']];
+const prDetGrupo = k => k === 'mo' ? 'mo' : k === 'mat' ? 'mat' : 'prod';
+const prDetNorm = l => ({ ...l, k: (l.k || 'eq') === 'eq' && /^materia/i.test((l.sec || '').trim()) ? 'mat' : (l.k || 'eq') });   // presupuestos viejos: sección «Materiales» → tipo material
+const prDetFila = l => { const k = l.k || 'eq', g = prDetGrupo(k);
+  return `<div class="pr-dl ${g === (PR?.detTab || 'prod') ? '' : 'hidden'}" data-id="${esc(l.id || prDetNueva().id)}" data-g="${g}">
+  <input class="l-d" value="${esc(l.d || '')}" placeholder="${esc(t('pr_item'))}" oninput="prLeer()">
+  <input class="l-q" type="number" min="0" step="any" value="${esc(l.qty ?? 1)}" title="${esc(t('pr_cant'))}" oninput="prLeer()">
+  ${PERM.admin ? `<input class="l-c" type="number" min="0" step="any" value="${esc(l.c ?? '')}" placeholder="$" title="${esc(t('pdt_costo'))}" oninput="prLeer()"><input class="l-mg" type="number" min="0" step="any" value="${esc(l.mg ?? '')}" title="${esc(t('pdt_pct'))}" oninput="prLeer()"><span class="mono l-t"></span>` : ''}
+  <button type="button" class="sm" onclick="this.closest('.pr-dl').remove();prLeer();prDetTab()" title="${esc(t('pdt_del'))}">✕</button>
+  <div class="pr-dl-2"><input class="l-sec" list="prDetSecs" value="${esc(l.sec || '')}" placeholder="${esc(t('pdt_sec'))}" title="${esc(t('pdt_sec'))}" oninput="prLeer()">
+    <select class="l-k" title="${esc(t('pdt_k'))}" onchange="this.closest('.pr-dl').dataset.g=prDetGrupo(this.value);prLeer();prDetTab()">${['eq', 'hw', 'mat', 'mo'].map(x => `<option value="${x}" ${k === x ? 'selected' : ''}>${esc(t('pdt_k.' + x))}</option>`).join('')}</select>
+    <input class="l-m" value="${esc(l.m || '')}" placeholder="${esc(t('pdt_modelo'))}" title="${esc(t('pdt_modelo'))}" oninput="prLeer()">
+    <input class="l-n" value="${esc(l.n || '')}" placeholder="${esc(t('pdt_nota'))}" title="${esc(t('pdt_nota'))}" oninput="prLeer()"></div></div>`; };
+// Muestra solo las líneas de la pestaña elegida (todas siguen en la página, así se guardan todas)
+function prDetTab(g){ if (g) PR.detTab = g; g = PR.detTab || 'prod'; let n = 0;
+  document.querySelectorAll('.pr-dt-tabs .chip').forEach(c => c.classList.toggle('on', c.dataset.g === g));
+  document.querySelectorAll('#prDetRows .pr-dl').forEach(r => { const si = r.dataset.g === g; r.classList.toggle('hidden', !si); if (si) n++; });
+  $('prDetVacio')?.classList.toggle('hidden', n > 0); }
 function prDetAdd(){ const tb = $('prDetRows'); if (!tb) return; const u = [...tb.querySelectorAll('.pr-dl')].pop(), n = prDetNueva();
-  if (u){ n.sec = u.querySelector('.l-sec').value; n.k = u.querySelector('.l-k').value; }
-  tb.insertAdjacentHTML('beforeend', prDetFila(n)); prLeer(); tb.querySelector('.pr-dl:last-child .l-d')?.focus(); }
+  const g = PR.detTab || 'prod', uv = [...tb.querySelectorAll('.pr-dl')].filter(r => r.dataset.g === g).pop();
+  n.k = g === 'mo' ? 'mo' : g === 'mat' ? 'mat' : (uv ? uv.querySelector('.l-k').value : 'eq'); if (uv) n.sec = uv.querySelector('.l-sec').value; else if (u && g === 'prod') n.sec = '';
+  tb.insertAdjacentHTML('beforeend', prDetFila(n)); prLeer(); prDetTab(); tb.querySelector('.pr-dl:last-child .l-d')?.focus(); }
 const prModFila = m => `<div class="pr-eq pr-mod"><input class="m-n" value="${esc(m.n || '')}" placeholder="${esc(t('psw_mod_ph'))}" oninput="prLeer()"><select class="m-t" onchange="prLeer()">${['S', 'M', 'L', 'XL'].map(x => `<option ${x === (m.t || 'M') ? 'selected' : ''}>${x}</option>`).join('')}</select><span></span><span></span><button class="sm danger" onclick="this.parentElement.remove();prLeer()">✕</button></div>`;
 const prParFila = p => `<div class="pr-eq pr-par"><input class="p-d" value="${esc(p.d || '')}" placeholder="${esc(t('pr_mat_d'))}" oninput="prLeer()"><input class="p-q" type="number" min="0" step="any" value="${esc(p.qty ?? 1)}" oninput="prLeer()">
   <input class="p-p" type="number" min="0" step="any" value="${esc(p.p ?? '')}" placeholder="${p.h ? esc(prTarifa(PR.d, prConf(), 'libre')) : '$'}" oninput="prLeer()"><label class="mdm-chk" title="${esc(t('pl_libre_hh'))}"><input type="checkbox" class="p-h" ${p.h ? 'checked' : ''} onchange="if(this.checked&&!this.closest('.pr-par').querySelector('.p-p').value)this.closest('.pr-par').querySelector('.p-p').value=prTT(prConf(),'libre').tarifa;prLeer()"> h</label><button class="sm danger" onclick="this.parentElement.remove();prLeer()">✕</button></div>`;

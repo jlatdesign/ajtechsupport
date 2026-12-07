@@ -76,7 +76,17 @@ header{
 .brand h1{font-size:18px;margin:0;line-height:1.1}
 .brand small{display:block;color:var(--muted);font:500 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tools{position:relative;display:inline-flex}.tools-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--card-solid);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.tools-pop.hidden{display:none}.tools-pop button{justify-content:flex-start;text-align:left;border:0;background:transparent;width:100%}.tools-pop button:hover{background:var(--row-hover)}
+.tools{position:relative;display:inline-flex}.tools-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:220px;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--card-solid);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.tools-pop.hidden{display:none}
+.arc-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.arc-ruta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:600;color:var(--text)}.arc-ruta a{cursor:pointer;color:var(--text)}.arc-ruta a:hover{text-decoration:underline}.arc-ruta a:last-child{color:var(--c1)}
+.arc-acc{display:flex;gap:6px;flex-wrap:wrap}
+.arc-drop{border:2px dashed var(--line-strong);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px;transition:border-color .13s,background .13s}.arc-drop.on{border-color:var(--c1);background:var(--row-hover);color:var(--text)}
+.arc-q{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}.arc-q input{max-width:280px}.arc-q small{color:var(--muted)}
+.arc-est{min-height:18px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.arc-f{display:grid;grid-template-columns:26px minmax(0,1fr) 80px 150px auto;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}
+.arc-f:hover{background:var(--row-hover)}.arc-f .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-weight:600;color:var(--text)}
+.arc-f .sz,.arc-f .dt{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.arc-f .bt{display:flex;gap:4px;justify-content:flex-end}
+@media (max-width:640px){.arc-f{grid-template-columns:22px minmax(0,1fr) auto}.arc-f .sz,.arc-f .dt{display:none}}.tools-pop button{justify-content:flex-start;text-align:left;border:0;background:transparent;width:100%}.tools-pop button:hover{background:var(--row-hover)}
 .pw-cli{display:flex;flex-direction:column;gap:4px;max-height:55vh;overflow:auto;margin-top:10px}.pw-cli button{justify-content:flex-start;text-align:left;width:100%}
 .user-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -1212,7 +1222,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
     <div class="lang lang-login no-print"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="es" onclick="setLang('es')">ES</button></div>
     <div class="logo-mark">AJ</div>
     <h1 data-i18n="login_title">Inventory</h1>
-    <p class="sub">Network Asset Manager · v9.17.4</p>
+    <p class="sub">Network Asset Manager · v9.18.0</p>
     <form onsubmit="doLogin(event)">
       <label><span data-i18n="username">Username</span><input id="lgUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required autofocus data-i18n-ph="username_ph" placeholder="your username"></label>
       <label><span data-i18n="password">Password</span><input id="lgPass" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="••••••••"></label>
@@ -1228,7 +1238,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
 <header>
   <div class="brand">
     <div class="logo-mark">AJ</div>
-    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.17.4</small></div>
+    <div><h1 data-i18n="app_title">Equipment Inventory</h1><small>Network Asset Manager · v9.18.0</small></div>
   </div>
   <div class="actions no-print">
     <button onclick="loadData()" data-i18n-title="t_refresh"><span data-i18n="refresh">↻ Refresh</span></button>
@@ -1244,6 +1254,7 @@ button,.chip,.sede-tab{-webkit-user-select:none;user-select:none;-webkit-touch-c
       <div class="tools-pop hidden" id="toolsPop" role="menu">
         <button role="menuitem" class="solo-staff" onclick="toolsCerrar();abrirPresupuestos()">💰 <span data-i18n="pr_btn">Quotes</span></button>
         <button role="menuitem" class="solo-staff" onclick="toolsCerrar();abrirTrabajos()">🛠 <span data-i18n="trb_btn">Projects</span> <span class="stk-badge hidden" id="trbBadge"></span></button>
+        <button role="menuitem" class="solo-staff" onclick="toolsCerrar();abrirArchivos()">📁 <span data-i18n="arc_btn">Files</span></button>
         <button role="menuitem" onclick="toolsCerrar();toolsClaves()">🔑 <span data-i18n="pw_menu">Users and passwords</span></button>
       </div></span>
     <button class="solo-staff" onclick="abrirStock()">📦 <span data-i18n="stk_btn">Stock</span> <span class="stk-badge hidden" id="stkBadge"></span></button>
@@ -2184,7 +2195,13 @@ Object.assign(I18N.en, {
   'ev.device_created':'Device Added', 'ev.device_updated':'Device Updated', 'ev.device_deleted':'Device Deleted', 'ev.password_changed':'Password Changed',
   'ev.quote_company_updated':'Quote Company Updated', 'ad.quote_company_updated':'{u} updated the company shown on PDF quotes', 'ev.client_created':'Client Created', 'ev.client_updated':'Client Updated', 'ev.client_deleted':'Client Deleted',
   'ev.group_created':'Group Created', 'ev.group_updated':'Group Updated', 'ev.group_deleted':'Group Deleted',
-  'ev.signed_in':'Signed In', 'ev.account_pw_changed':'Login Password Changed', 'ev.password_viewed':'Password Viewed', 'ev.password_copied':'Password Copied',
+  'ev.signed_in':'Signed In', arc_btn:'Files', arc_title:'Files', arc_new_dir:'New folder', arc_upload:'Upload files', arc_drop:'Drag files here or use “Upload files”. Up to 50 MB per file.',
+  arc_buscar:'Search this folder', arc_h:'You and operators can view, upload and download. Only you can delete.', arc_h_op:'You can view, upload and download. Only the admin can delete.',
+  arc_cargando:'Loading…', arc_vacio:'This folder is empty. Upload files or create a folder.', arc_nada:'No files match the search.', arc_n:'{d} folder(s) · {f} file(s) · {s}',
+  arc_ver:'Open', arc_bajar:'Download', arc_borrar:'Delete', arc_subiendo:'Uploading {i} of {n}: {f}', arc_ok:'{n} file(s) uploaded', arc_fail:'Could not finish with these files:',
+  arc_grande:'larger than 50 MB', arc_dir_nombre:'New folder name', arc_dir_llena:'The folder is not empty. Delete its files first.',
+  arc_del:'Delete “{f}”? It cannot be recovered.', arc_del_dir:'Delete the folder “{f}”?', arc_sql:'File storage is not set up yet: run supabase-archivos.sql in Supabase.',
+  'ev.file_uploaded':'File uploaded', 'ev.file_downloaded':'File downloaded', 'ev.file_deleted':'File deleted', 'ev.account_pw_changed':'Login Password Changed', 'ev.password_viewed':'Password Viewed', 'ev.password_copied':'Password Copied',
   'ev.pw_history_viewed':'Password History Viewed', 'ev.export_backup':'Backup Downloaded', 'ev.export_csv':'CSV Exported', 'ev.import_excel':'Excel Imported',
   'ad.device_created':'{u} added {o}', 'ad.device_updated':'{u} updated {f} on {o}', 'ad.device_deleted':'{u} deleted {o}',
   'ad.password_changed':'{u} changed {f} on {o}',
@@ -2486,7 +2503,13 @@ Object.assign(I18N.es, {
   'ev.device_created':'Equipo agregado', 'ev.device_updated':'Equipo modificado', 'ev.device_deleted':'Equipo borrado', 'ev.password_changed':'Contraseña cambiada',
   'ev.quote_company_updated':'Empresa del PDF modificada', 'ad.quote_company_updated':'{u} cambió la empresa del PDF de presupuestos', 'ev.client_created':'Cliente creado', 'ev.client_updated':'Cliente modificado', 'ev.client_deleted':'Cliente borrado',
   'ev.group_created':'Grupo creado', 'ev.group_updated':'Grupo modificado', 'ev.group_deleted':'Grupo borrado',
-  'ev.signed_in':'Inicio de sesión', 'ev.account_pw_changed':'Clave de acceso cambiada', 'ev.password_viewed':'Contraseña vista', 'ev.password_copied':'Contraseña copiada',
+  'ev.signed_in':'Inicio de sesión', arc_btn:'Archivos', arc_title:'Archivos', arc_new_dir:'Nueva carpeta', arc_upload:'Subir archivos', arc_drop:'Arrastra archivos aquí o usa «Subir archivos». Máximo 50 MB por archivo.',
+  arc_buscar:'Buscar en esta carpeta', arc_h:'Tú y los operadores pueden ver, subir y descargar. Solo tú puedes borrar.', arc_h_op:'Puedes ver, subir y descargar. Solo el admin puede borrar.',
+  arc_cargando:'Cargando…', arc_vacio:'Esta carpeta está vacía. Sube archivos o crea una carpeta.', arc_nada:'Ningún archivo coincide con la búsqueda.', arc_n:'{d} carpeta(s) · {f} archivo(s) · {s}',
+  arc_ver:'Abrir', arc_bajar:'Descargar', arc_borrar:'Borrar', arc_subiendo:'Subiendo {i} de {n}: {f}', arc_ok:'{n} archivo(s) subido(s)', arc_fail:'No se pudo completar con estos archivos:',
+  arc_grande:'pesa más de 50 MB', arc_dir_nombre:'Nombre de la nueva carpeta', arc_dir_llena:'La carpeta no está vacía. Borra primero sus archivos.',
+  arc_del:'¿Borrar «{f}»? No se puede recuperar.', arc_del_dir:'¿Borrar la carpeta «{f}»?', arc_sql:'Falta activar el almacenamiento de archivos: corre supabase-archivos.sql en Supabase.',
+  'ev.file_uploaded':'Archivo subido', 'ev.file_downloaded':'Archivo descargado', 'ev.file_deleted':'Archivo borrado', 'ev.account_pw_changed':'Clave de acceso cambiada', 'ev.password_viewed':'Contraseña vista', 'ev.password_copied':'Contraseña copiada',
   'ev.pw_history_viewed':'Historial de claves visto', 'ev.export_backup':'Backup descargado', 'ev.export_csv':'CSV exportado', 'ev.import_excel':'Excel importado',
   'ad.device_created':'{u} agregó {o}', 'ad.device_updated':'{u} cambió {f} en {o}', 'ad.device_deleted':'{u} borró {o}',
   'ad.password_changed':'{u} cambió {f} en {o}',
@@ -6712,6 +6735,97 @@ async function trbElegirPresu(){
 }
 
 /* ---------- Vista de lista ---------- */
+/* ---------- 📁 Archivos (Tools) ---------- */
+// Bucket privado «archivos»: admin y operadores ven, suben y descargan; solo el admin borra (supabase-archivos.sql).
+const ARC = { dir: '', lista: [], rutas: [], q: '' }, ARC_PH = '.emptyFolderPlaceholder', ARC_MAX = 50 * 1048576;
+const arcB = () => db.storage.from('archivos');
+const arcRuta = n => (ARC.dir ? ARC.dir + '/' : '') + n;
+const arcTam = b => { b = n0(b); return b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; };
+const arcLimpio = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w .()\-+&,@=]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 150) || 'archivo';
+const arcIc = n => { const e = (String(n).split('.').pop() || '').toLowerCase(); return e === 'pdf' ? '📕' : /^(xlsx?|csv)$/.test(e) ? '📊' : /^(docx?|txt|rtf|odt)$/.test(e) ? '📝' : /^(png|jpe?g|gif|webp|heic|svg|bmp)$/.test(e) ? '🖼' : /^(zip|rar|7z)$/.test(e) ? '🗜' : /^(mp4|mov|avi|mkv)$/.test(e) ? '🎞' : /^(dwg|dxf|vsdx?)$/.test(e) ? '📐' : '📄'; };
+const arcErr = e => /bucket not found/i.test(e?.message || '') ? t('arc_sql') : (e?.message || String(e));
+async function abrirArchivos(dir = ''){
+  ARC.dir = dir; ARC.q = '';
+  $('modalTitle').textContent = '📁 ' + t('arc_title'); $('modal').querySelector('.modal-card').classList.add('wide');
+  $('modalBody').innerHTML = `<div id="arcZona"><div class="arc-bar"><div class="arc-ruta" id="arcRuta"></div><div class="arc-acc">
+      <button onclick="arcCarpeta()">📁 ＋ ${t('arc_new_dir')}</button><button class="primary" onclick="$('arcIn').click()">⤒ ${t('arc_upload')}</button>
+      <input type="file" id="arcIn" multiple hidden onchange="arcSubir(this.files);this.value=''"></div></div>
+    <div class="arc-drop" id="arcDrop">${t('arc_drop')}</div>
+    <div class="arc-q"><input id="arcQ" placeholder="${esc(t('arc_buscar'))}" oninput="ARC.q=nrm(this.value);arcPintar()"><small>${t(PERM.admin ? 'arc_h' : 'arc_h_op')}</small></div>
+    <div class="arc-est" id="arcEst"></div><div id="arcLista"></div></div>`;
+  const z = $('arcZona'), dz = $('arcDrop');
+  z.ondragover = e => { e.preventDefault(); dz.classList.add('on'); };
+  z.ondragleave = e => { if (!z.contains(e.relatedTarget)) dz.classList.remove('on'); };
+  z.ondrop = e => { e.preventDefault(); dz.classList.remove('on'); if (e.dataTransfer?.files?.length) arcSubir(e.dataTransfer.files); };
+  $('modal').classList.remove('hidden'); await arcListar();
+}
+function arcIr(i){ ARC.dir = typeof i === 'number' ? ARC.rutas[i] : i; ARC.q = ''; if ($('arcQ')) $('arcQ').value = ''; arcListar(); }
+async function arcListar(){
+  const L = $('arcLista'); if (!L) return; L.innerHTML = `<div class="act-empty">${t('arc_cargando')}</div>`;
+  const { data, error } = await arcB().list(ARC.dir, { limit: 1000, sortBy: { column: 'name', order: 'asc' } });
+  if (!$('arcLista')) return;
+  if (error){ L.innerHTML = `<div class="u-note">⚠ ${esc(arcErr(error))}</div>`; return; }
+  ARC.lista = (data || []).filter(x => x.name !== ARC_PH).sort((a, b) => (!!a.id - !!b.id) || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+  arcPintar();
+}
+function arcPintar(){
+  const p = ARC.dir ? ARC.dir.split('/') : []; ARC.rutas = ['', ...p.map((_, i) => p.slice(0, i + 1).join('/'))];
+  $('arcRuta').innerHTML = ARC.rutas.map((r, i) => `<a onclick="arcIr(${i})">${i ? esc(p[i - 1]) : '🏠 ' + esc(t('arc_title'))}</a>`).join('<span class="muted">/</span>');
+  const fecha = x => x ? new Date(x).toLocaleString(LANG === 'es' ? 'es' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  const ver = ARC.lista.map((f, i) => [f, i]).filter(([f]) => !ARC.q || nrm(f.name).includes(ARC.q));
+  const nd = ARC.lista.filter(f => !f.id).length, nf = ARC.lista.length - nd, tot = ARC.lista.reduce((a, f) => a + n0(f.metadata?.size), 0);
+  $('arcEst').textContent = ARC.lista.length ? t('arc_n', { d: nd, f: nf, s: arcTam(tot) }) : '';
+  $('arcLista').innerHTML = !ARC.lista.length ? `<div class="act-empty">📂 ${t('arc_vacio')}</div>` : !ver.length ? `<div class="act-empty">${t('arc_nada')}</div>`
+    : ver.map(([f, i]) => !f.id
+      ? `<div class="arc-f"><span>📁</span><span class="nm" onclick="arcIr(${esc(JSON.stringify(arcRuta(f.name)))})">${esc(f.name)}</span><span class="sz"></span><span class="dt"></span>
+          <span class="bt">${PERM.admin ? `<button class="sm" title="${esc(t('arc_borrar'))}" onclick="arcBorrar(${i})">🗑</button>` : ''}</span></div>`
+      : `<div class="arc-f"><span>${arcIc(f.name)}</span><span class="nm" title="${esc(f.name)}" onclick="arcAbrir(${i})">${esc(f.name)}</span><span class="sz">${arcTam(f.metadata?.size)}</span><span class="dt">${esc(fecha(f.updated_at || f.created_at))}</span>
+          <span class="bt"><button class="sm" title="${esc(t('arc_ver'))}" onclick="arcAbrir(${i})">👁</button><button class="sm" title="${esc(t('arc_bajar'))}" onclick="arcBajar(${i})">⤓</button>${PERM.admin ? `<button class="sm" title="${esc(t('arc_borrar'))}" onclick="arcBorrar(${i})">🗑</button>` : ''}</span></div>`).join('');
+}
+async function arcUrl(f, bajar){ const { data, error } = await arcB().createSignedUrl(arcRuta(f.name), 300, bajar ? { download: f.name } : undefined); if (error){ fail(error, arcErr(error)); return null; } return data.signedUrl; }
+async function arcAbrir(i){ const f = ARC.lista[i], w = window.open('', '_blank'); const u = await arcUrl(f, false); if (!u){ w?.close(); return; } if (w) w.location = u; else location.assign(u); }
+async function arcBajar(i){ const f = ARC.lista[i], u = await arcUrl(f, true); if (!u) return;
+  const a = document.createElement('a'); a.href = u; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  logAct('file_downloaded', null, { archivo: arcRuta(f.name) }, { objeto: f.name }); }
+async function arcSubir(files){
+  files = [...(files || [])]; if (!files.length) return;
+  const st = $('arcEst'), usados = new Set(ARC.lista.map(x => x.name)), malos = []; let ok = 0;
+  for (const [i, f] of files.entries()){
+    if (f.size > ARC_MAX){ malos.push(`${f.name}: ${t('arc_grande')}`); continue; }
+    let nom = arcLimpio(f.name);
+    if (usados.has(nom)){ const p = nom.lastIndexOf('.'), b = p > 0 ? nom.slice(0, p) : nom, e = p > 0 ? nom.slice(p) : ''; let n = 2; while (usados.has(`${b} (${n})${e}`)) n++; nom = `${b} (${n})${e}`; }
+    if (st) st.textContent = t('arc_subiendo', { i: i + 1, n: files.length, f: nom });
+    const { error } = await arcB().upload(arcRuta(nom), f, { contentType: f.type || 'application/octet-stream', upsert: false });
+    if (error){ malos.push(`${f.name}: ${arcErr(error)}`); continue; }
+    usados.add(nom); ok++; logAct('file_uploaded', null, { archivo: arcRuta(nom), bytes: f.size }, { objeto: nom });
+  }
+  await arcListar();
+  if ($('arcEst') && ok) $('arcEst').textContent = '✔ ' + t('arc_ok', { n: ok });
+  if (malos.length) alert(t('arc_fail') + '\n\n' + malos.join('\n'));
+}
+async function arcCarpeta(){
+  const n = prompt(t('arc_dir_nombre')); if (!n || !n.trim()) return;
+  const nom = arcLimpio(n.replace(/\//g, ' '));
+  const { error } = await arcB().upload(arcRuta(nom) + '/' + ARC_PH, new Blob([''], { type: 'text/plain' }), { upsert: false });
+  if (error && !/exist|duplicate/i.test(error.message || '')) return fail(error, arcErr(error));
+  arcIr(arcRuta(nom));
+}
+async function arcBorrar(i){
+  const f = ARC.lista[i]; if (!PERM.admin || !f) return;
+  if (!f.id){
+    const { data, error } = await arcB().list(arcRuta(f.name), { limit: 100 }); if (error) return fail(error, arcErr(error));
+    if ((data || []).some(x => x.name !== ARC_PH)) return alert(t('arc_dir_llena'));
+    if (!confirm(t('arc_del_dir', { f: f.name }))) return;
+    const r = await arcB().remove([arcRuta(f.name) + '/' + ARC_PH]); if (r.error) return fail(r.error, arcErr(r.error));
+  } else {
+    if (!confirm(t('arc_del', { f: f.name }))) return;
+    const r = await arcB().remove([arcRuta(f.name)]); if (r.error) return fail(r.error, arcErr(r.error));
+    if (!r.data?.length) return alert(t('arc_fail'));
+    logAct('file_deleted', null, { archivo: arcRuta(f.name) }, { objeto: f.name });
+  }
+  arcListar();
+}
+
 /* ---------- 🧰 Tools: presupuestos y contraseñas ---------- */
 function toolsMenu(e){ e?.stopPropagation(); const p = $('toolsPop'), abre = p.classList.contains('hidden'); p.classList.toggle('hidden', !abre); $('toolsBtn').setAttribute('aria-expanded', abre); }
 function toolsCerrar(){ $('toolsPop')?.classList.add('hidden'); $('toolsBtn')?.setAttribute('aria-expanded', 'false'); }
